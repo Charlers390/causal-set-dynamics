@@ -1,29 +1,36 @@
 # Causal-set dynamics
 
-Computational companion to three studies of four-dimensional causal sets by Shiling Yan.
+Reproduction code and numerical reference results for three studies by Shiling Yan. Each study links its figures to the Python programs and corresponding JSON data.
 
-| Study | Calculations |
-| --- | --- |
-| [I](output/Papers/Paper_I_Retarded_Operators_and_Scalar_QFT/code) | Retarded scalar operators, spectral gaps and sprinkling covariance |
-| [II](output/Papers/Paper_II_Causal_Set_Gravity_Boost_Mixing/code) | Conformal boost integrals, curvature coefficients and reduced static response |
-| [III](output/Papers/Paper_III_Nonperturbative_Path_Integral_and_QSG/code) | Layered orders, Poisson chaos, boost cutoffs and sequential growth |
+| Study | Computations | Command |
+| --- | --- | --- |
+| [Paper I](paper_i/README.md) | Retarded operators, spectral gaps, sprinkling covariance and scalar fields | `python reproduce.py --paper I` |
+| [Paper II](paper_ii/README.md) | Curvature locking, conformal boost integrals and static response | `python reproduce.py --paper II` |
+| [Paper III](paper_iii/README.md) | Layered orders, Poisson fluctuations and quantum sequential growth | `python reproduce.py --paper III` |
 
-## Reproduce
+## Reproduce all ten figures
 
-Tested on Windows with CPython 3.9.7. Create a virtual environment and activate it before installing the pinned dependencies.
+Use a virtual environment. The reference environment is CPython 3.9.7 on Windows. No TeX installation or manuscript files are required.
 
 ~~~sh
+python -m venv .venv
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+# On Linux or macOS use source .venv/bin/activate instead
 python -m pip install -r requirements.txt
-python -B reproduce.py
-python -B reproduce.py --full
+python reproduce.py --full
 ~~~
 
-The default run rebuilds the [Arb interval covers](output/Core/rim_cover.json), runs [algebra and finite-order tests](output/verify_repairs.py), recomputes [Theorem J](output/Core/theorem_J_recalculation.json) and writes [independent diagnostics](evidence/independent.txt). The full run also executes ten figure generators. Both commands overwrite the corresponding reference outputs. Generated PDF figures are local. Keep assertions enabled.
+The runner prints a new results directory for each invocation. Within it, each study has a figures directory for PDFs and a code directory for scripts and JSON. The [figure manifest](figures.json) records the exact filenames. The runner checks PDF headers and parses the numerical outputs. The scripts use assertions, so keep Python optimization disabled.
 
-## Interpretation
+## Core checks
 
-The interval program checks the cut boundary and exterior estimates for two specific polynomial kernels at 768-bit precision. The proof connecting those checks to stability requires the analytic continuation and tail bounds in the accompanying work. For Theorem J, L6star uses coefficients 4.4 and -0.3. Its reported root depends on the subtraction convention.
+Run `python reproduce.py` for the two interval covers, [regression checks](tests/verify_repairs.py), Theorem J and [independent calculations](scripts/independent.py). The full run includes these checks. The regression suite also enumerates naturally labelled directed acyclic graphs through five vertices and groups them by transitive closure.
 
-Static force curves use a reduced point-source model. The timelike bulk multiplier does not give the complete variance in a finite diamond. Finite growth histories are grouped by transitive closure. Their variation and trace do not establish a measure on infinite histories.
+Compare generated files with the [reference results](reference). Floating-point quadratures can vary across platforms. The Arb checks use 768-bit arithmetic for two specified kernels. The static response uses a reduced model. The timelike bulk calculations do not determine the complete finite-volume variance.
 
-The repository contains computational material only. Cite the commit used when reporting results.
+## Citation and license
+
+[Zenodo archive](https://doi.org/10.5281/zenodo.25784822) · [Citation metadata](CITATION.cff) · [MIT license](LICENSE)
+
+Include the exact Git commit when citing a checkout. The archived release may differ from the current main branch.

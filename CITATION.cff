@@ -7,3 +7,5 @@ authors:
     given-names: Shiling
     orcid: "https://orcid.org/0009-0000-4928-6685"
 repository-code: "https://github.com/Charlers390/causal-set-dynamics"
+license: MIT
+url: "https://doi.org/10.5281/zenodo.25784822"

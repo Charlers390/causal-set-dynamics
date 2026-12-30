@@ -318,7 +318,7 @@ def make_figure_3(s2_cert: dict, obs_cert: dict) -> None:
 
     fig.tight_layout()
     os.makedirs(FIG_DIR, exist_ok=True)
-    fig.savefig(os.path.join(FIG_DIR, "fig3_spin2_reduced_model_and_synge.pdf"), bbox_inches="tight")
+    fig.savefig(os.path.join(FIG_DIR, "fig3_spin2_antigravity_and_synge.pdf"), bbox_inches="tight")
     plt.close(fig)
 
 
