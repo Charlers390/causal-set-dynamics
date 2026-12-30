@@ -1,0 +1,40 @@
+I polynomial q_5/C = 1
+I polynomial q_4/C = -14
+I polynomial q_3/C = 219/4
+I polynomial q_2/C = -255/4
+I polynomial q_1/C = 15
+P(-2) 15 Pprime(1/2) 1/4
+4D Euclidean Bessel integral int u^6 K1 = 384
+II Kerr M=1 a=.5
+cos theta 0 C^2 1.1369357589843414
+cos theta 1 C^2 6.311261285720469e-17
+II uJ3 / pi term 0 12/5
+II uJ3 / pi term 1 -3/35
+II uJ3 / pi term 2 1/720
+II uJ3 / pi term 3 -1/73920
+ratio after restoring missing length, divided by pi 192/385
+II uJ3 / pi term 4 1/11182080
+ratio after restoring missing length, divided by pi -3/13
+II uJ3 / pi term 5 -1/2322432000
+ratio after restoring missing length, divided by pi 64/525
+II cutoff 40 potential root 0.38380397012729706 I,Iprime (0.2500000000000697, 0.6372418318423088)
+II cutoff 40 force root 1.4855758402843036 I,Iprime (0.8368533601487211, 0.39503426498670824)
+II cutoff 80 potential root 0.3838039701275361 I,Iprime (0.2500000000000697, 0.637241831835925)
+II cutoff 80 force root 1.4855758402810215 I,Iprime (0.836853360147365, 0.3950342649866678)
+III floor 0.07831542187955572 0.17328679513998632
+III excess 576*(x**4 + 92*x**3 + 4222*x**2 + 53100*x + 113481)/((x + 1)**2*(x + 9)**2*(x + 25)*(x + 49)) peak 808201/1225
+derivative -1152*(x**7 + 175*x**6 + 15333*x**5 + 686299*x**4 + 15083011*x**3 + 157440429*x**2 + 683703639*x + 1135217673)/((x + 1)**3*(x + 9)**3*(x + 25)**2*(x + 49)**2)
+III retained upper fraction 0.1 0.05230000000000001
+III retained upper fraction 0.01 0.00059203
+III retained upper fraction 0.001 5.992003e-06
+III N=3 z 1j p-norm power 1 edge 2.8284271247461907 poset 2.621320343559643
+III N=3 z 1j p-norm power 2 edge 1.0000000000000007 poset 1.0
+III N=3 z (1+1j) p-norm power 1 edge 1.2585545657336172 poset 1.2266869147201636
+III N=3 z (1+1j) p-norm power 2 edge 0.2160000000000001 poset 0.27999999999999997
+III N=3 z 1 p-norm power 1 edge 1.0 poset 1.0
+III N=3 z 1 p-norm power 2 edge 0.125 poset 0.15625
+III tau product N 10 5.496704997932249 product/N 0.5496704997932249
+III tau product N 100 52.419150149442004 product/N 0.5241915014944201
+III tau product N 1000 521.8250245509239 product/N 0.5218250245509239
+III tau product N 10000 5215.901270232113 product/N 0.5215901270232113
+limit 0.5215640468649398

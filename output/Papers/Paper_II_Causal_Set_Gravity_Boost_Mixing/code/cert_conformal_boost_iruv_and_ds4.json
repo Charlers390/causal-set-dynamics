@@ -1,0 +1,64 @@
+{
+  "phi4_and_parseval": {
+    "phi4_closed_vs_integral_diff": 4.717429713312725e-49,
+    "flat_J3_coeffs": [
+      "12*pi/5",
+      "-3*pi/35",
+      "pi/720",
+      "-pi/73920",
+      "pi/11182080",
+      "-pi/2322432000",
+      "pi/631701504000"
+    ],
+    "dS4_J3_coeffs": [
+      "10*pi/7",
+      "-3*pi/35",
+      "pi/320",
+      "-11*pi/100800",
+      "131*pi/25804800"
+    ],
+    "dS4_over_flat_ratios": [
+      "25/42",
+      "1",
+      "9/4",
+      "121/15",
+      "1703/30"
+    ],
+    "dS4_kE5_amplification": 8.066666666666666,
+    "dS4_kE7_amplification": 56.766666666666666
+  },
+  "five_regulators": {
+    "alpha_exp": "1",
+    "alpha_gauss": "sqrt(pi)/2",
+    "alpha_slab": "1/2",
+    "alpha_diamond_apex": "1/2",
+    "alpha_diamond_bulk": "1/6",
+    "W_diam_asymptotic_diff": 0
+  },
+  "scales_and_finite_part": {
+    "k_boost_flat_L6s_GeV": 0.11664872131005029,
+    "k_boost_flat_BDG_GeV": 0.12136633678461574,
+    "k_boost_dS4_L6s_GeV": 0.05816324281584093,
+    "F0_L6s_k0p15": 0.7907834009475853,
+    "F0_L6s_k0p65": -0.4150976130322744,
+    "F0_L6s_k1p00": -0.9516572693399745,
+    "k0_zero_L6s": 0.46836519883842737,
+    "k0_zero_BDG": 0.4931697097095146,
+    "iv_bracket_L6s": {
+      "bracket": [
+        "0.46836519883",
+        "0.46836519885"
+      ],
+      "F0_left_lower": 2.0822873491109864e-11,
+      "F0_right_upper": -2.8594730295061065e-11
+    },
+    "iv_bracket_BDG": {
+      "bracket": [
+        "0.49316970970",
+        "0.49316970972"
+      ],
+      "F0_left_lower": 2.2496403394101357e-11,
+      "F0_right_upper": -2.479168560711537e-11
+    }
+  }
+}

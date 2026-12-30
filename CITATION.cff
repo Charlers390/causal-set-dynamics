@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this software and identify the Git commit used."
+type: software
+title: "Causal-set dynamics: numerical checks and reproducible calculations"
+authors:
+  - family-names: Yan
+    given-names: Shiling
+    orcid: "https://orcid.org/0009-0000-4928-6685"
+repository-code: "https://github.com/Charlers390/causal-set-dynamics"

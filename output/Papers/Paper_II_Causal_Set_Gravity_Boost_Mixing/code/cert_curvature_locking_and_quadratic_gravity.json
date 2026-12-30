@@ -1,0 +1,21 @@
+{
+  "curvature_locking": {
+    "gauss_bonnet_basis_diff": 0,
+    "dS4_coeff": 240,
+    "weyl_bel_robinson_cancelled": true,
+    "weyl_coeff": "-2/5",
+    "product_space_match": true,
+    "equator_M1_half_spin": 1.1369357589843412,
+    "kerr_polar_first_zero_a_over_M": "1/2"
+  },
+  "linearized_gravity_and_running": {
+    "conformal_linearization_diff": 0,
+    "tt_propagating_linearization_diff": 0,
+    "m2_sq_over_m0_sq": 32,
+    "beta_C2_SM_exact": "283/(1920*pi^2)",
+    "beta_C2_SM_float": 0.014934320297282078,
+    "delta_alpha_C2_SM_me": -1.5390665303013262,
+    "beta_R2_single_cst_scalar_exact": "1/(288*pi^2)",
+    "delta_alpha_R2_single_scalar_me": -0.03625598422382394
+  }
+}

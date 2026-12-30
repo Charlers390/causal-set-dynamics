@@ -1,0 +1,66 @@
+{
+  "symbolic_covariance_and_dS4": {
+    "multiscale_2pt_diffs": {
+      "d=(0,0)": 0,
+      "d=(1,0)": 0,
+      "d=(0,1)": 0
+    },
+    "polynomial_2pt_pairs_verified": 48,
+    "dS4_embedding_norm_diff": 0
+  },
+  "J2_shot_noise": {
+    "BDG_L4": 17.854587491680583,
+    "L6_min": 9.228701831510392,
+    "L6_star": 11.279181545835291,
+    "L7_clean": 8.68884462575907
+  },
+  "unaveraged_matrices": {
+    "m2": 0.2,
+    "scaling": [
+      {
+        "T_d": 4.8,
+        "N": 69,
+        "max_abs_G_BDG": 30.986898295613823,
+        "max_abs_G_L6star": 97.74633832372373,
+        "max_abs_G_LM": 0.8333333333333334,
+        "max_abs_G_Johnston": 0.06497473343613969,
+        "lambda_max_iDelta_L6star": 189.99893681247346,
+        "LM_identity_rel_err": 1.4124933597179546e-17,
+        "frob_trace_rel_err": 8.360968747912356e-16
+      },
+      {
+        "T_d": 5.6,
+        "N": 134,
+        "max_abs_G_BDG": 168.51093900114748,
+        "max_abs_G_L6star": 2244.1749574045293,
+        "max_abs_G_LM": 0.8333333333333334,
+        "max_abs_G_Johnston": 0.06497473343613969,
+        "lambda_max_iDelta_L6star": 2290.313093115438,
+        "LM_identity_rel_err": 1.594807029851361e-17,
+        "frob_trace_rel_err": 2.8001573838920865e-15
+      },
+      {
+        "T_d": 6.4,
+        "N": 199,
+        "max_abs_G_BDG": 31.262574165680682,
+        "max_abs_G_L6star": 217.9238724093295,
+        "max_abs_G_LM": 0.8333333333333334,
+        "max_abs_G_Johnston": 0.06497473343613969,
+        "lambda_max_iDelta_L6star": 386.2678839882121,
+        "LM_identity_rel_err": 2.0986566285401263e-17,
+        "frob_trace_rel_err": 1.6839193994126357e-16
+      },
+      {
+        "T_d": 7.1,
+        "N": 340,
+        "max_abs_G_BDG": 2551.7023907925345,
+        "max_abs_G_L6star": 38059.068219682435,
+        "max_abs_G_LM": 0.8333333333333334,
+        "max_abs_G_Johnston": 0.06497473343613969,
+        "lambda_max_iDelta_L6star": 56722.50219566149,
+        "LM_identity_rel_err": 2.5809391077453273e-17,
+        "frob_trace_rel_err": 1.232580969072291e-15
+      }
+    ]
+  }
+}
