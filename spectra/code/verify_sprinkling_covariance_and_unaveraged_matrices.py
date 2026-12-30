@@ -17,8 +17,8 @@ import matplotlib.pyplot as plt
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PAPER_DIR = os.path.dirname(SCRIPT_DIR)
-FIG_DIR = os.path.join(PAPER_DIR, "figures")
+TOPIC_DIR = os.path.dirname(SCRIPT_DIR)
+FIG_DIR = os.path.join(TOPIC_DIR, "figures")
 OUT_JSON = os.path.join(SCRIPT_DIR, "cert_sprinkling_covariance_and_matrices.json")
 
 C4 = math.pi / 24.0
@@ -224,7 +224,7 @@ def verify_unaveraged_4d_matrices(q_bdg: list[float], a0_bdg: float, q_l6s: list
 
 
 def make_figure_3(J2_dict: dict, mat_data: dict) -> None:
-    """Generate publication-grade 2-panel Figure 3 for Paper I."""
+    """Generate publication-grade 2-panel Figure 3 for Spectra."""
     plt.rcParams.update({
         "font.family": "serif",
         "font.size": 9.5,

@@ -16,8 +16,8 @@ import matplotlib.pyplot as plt
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PAPER_DIR = os.path.dirname(SCRIPT_DIR)
-FIG_DIR = os.path.join(PAPER_DIR, "figures")
+TOPIC_DIR = os.path.dirname(SCRIPT_DIR)
+FIG_DIR = os.path.join(TOPIC_DIR, "figures")
 OUT_JSON = os.path.join(SCRIPT_DIR, "cert_curvature_locking_and_quadratic_gravity.json")
 
 
@@ -240,7 +240,7 @@ def verify_linearized_stelle_from_raw_metric() -> dict:
 
 
 def make_figure_1(lin_cert: dict) -> None:
-    """Generate publication-grade 2-panel Figure 1 for Paper II."""
+    """Generate publication-grade 2-panel Figure 1 for Gravity."""
     plt.rcParams.update({
         "font.family": "serif",
         "font.size": 9.5,

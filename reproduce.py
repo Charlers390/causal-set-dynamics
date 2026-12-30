@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parent
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--paper", choices=["I", "II", "III"])
+    parser.add_argument("--version", action="version", version="v1.0.1")
+    parser.add_argument("--topic", choices=["spectra", "gravity", "dynamics"])
     parser.add_argument("--full", action="store_true", help="include all figures")
     args = parser.parse_args()
     dest = ROOT / "results"
@@ -30,24 +31,24 @@ def main():
                        env=dict(os.environ, MPLBACKEND="Agg"), check=True)
         return target.parent
 
-    for paper in ([args.paper] if args.paper else ["I", "II", "III"]):
-        folder = Path("paper_" + paper.lower())
+    for topic in ([args.topic] if args.topic else ["spectra", "gravity", "dynamics"]):
+        folder = Path(topic)
         code = folder / "code"
         figures = work / folder / "figures"
         figures.mkdir(parents=True)
-        if paper == "I":
+        if topic == "spectra":
             run(code / "certify_stability.py")
             run("tests/verify_repairs.py")
-        if paper == "II":
+        if topic == "gravity":
             run(code / "recompute_J.py")
-        if args.full or args.paper:
-            for script, (figure, data) in manifest[paper].items():
+        if args.full or args.topic:
+            for script, (figure, data) in manifest[topic].items():
                 output = run(code / script)
                 json.loads((output / data).read_text(encoding="utf8"))
                 if not (figures / figure).read_bytes().startswith(b"%PDF-"):
                     raise ValueError(figure)
-                print("Verified", paper, figure, flush=True)
-    if not args.paper:
+                print("Verified", topic, figure, flush=True)
+    if not args.topic:
         (work / "evidence").mkdir()
         run("scripts/independent.py")
 

@@ -20,8 +20,8 @@ import matplotlib.pyplot as plt
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PAPER_DIR = os.path.dirname(SCRIPT_DIR)
-FIG_DIR = os.path.join(PAPER_DIR, "figures")
+TOPIC_DIR = os.path.dirname(SCRIPT_DIR)
+FIG_DIR = os.path.join(TOPIC_DIR, "figures")
 OUT_JSON = os.path.join(SCRIPT_DIR, "cert_spectral_obstructions_and_mvt.json")
 
 C4 = math.pi / 24.0
@@ -359,7 +359,7 @@ def verify_4d_spectral_and_poles(kernels: dict) -> dict:
 
 
 def make_figure_1(kernels: dict, spec_data: dict) -> None:
-    """Generate publication-grade 2-panel Figure 1 for Paper I."""
+    """Generate publication-grade 2-panel Figure 1 for Spectra."""
     plt.rcParams.update({
         "font.family": "serif",
         "font.size": 9.5,

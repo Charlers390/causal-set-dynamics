@@ -19,8 +19,8 @@ import matplotlib.pyplot as plt
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PAPER_DIR = os.path.dirname(SCRIPT_DIR)
-FIG_DIR = os.path.join(PAPER_DIR, "figures")
+TOPIC_DIR = os.path.dirname(SCRIPT_DIR)
+FIG_DIR = os.path.join(TOPIC_DIR, "figures")
 OUT_JSON = os.path.join(SCRIPT_DIR, "cert_poset_phase_obstructions.json")
 
 
@@ -442,7 +442,7 @@ def verify_origin_h3_bpr_and_csg(f1_BDG: list[float], f1_L6s: list[float]) -> di
 
 
 def make_figure_1(euc_cert: dict, h3_cert: dict) -> None:
-    """Generate publication-grade 2-panel Figure 1 for Paper III."""
+    """Generate publication-grade 2-panel Figure 1 for Dynamics."""
     plt.rcParams.update({
         "font.family": "serif",
         "font.size": 9.5,

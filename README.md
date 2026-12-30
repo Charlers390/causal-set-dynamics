@@ -1,12 +1,12 @@
-# Causal-set dynamics
+# Causal-set dynamics v1.0.1
 
 Reproduction code and numerical reference results for three studies by Shiling Yan. Each study links its figures to the Python programs and corresponding JSON data.
 
 | Study | Computations | Command |
 | --- | --- | --- |
-| [Paper I](paper_i/README.md) | Retarded operators, spectral gaps, sprinkling covariance and scalar fields | `python reproduce.py --paper I` |
-| [Paper II](paper_ii/README.md) | Curvature locking, conformal boost integrals and static response | `python reproduce.py --paper II` |
-| [Paper III](paper_iii/README.md) | Layered orders, Poisson fluctuations and quantum sequential growth | `python reproduce.py --paper III` |
+| [Spectra](spectra/README.md) | Retarded operators, spectral gaps, sprinkling covariance and scalar fields | `python reproduce.py --topic spectra` |
+| [Gravity](gravity/README.md) | Curvature locking, conformal boost integrals and static response | `python reproduce.py --topic gravity` |
+| [Dynamics](dynamics/README.md) | Layered orders, Poisson fluctuations and quantum sequential growth | `python reproduce.py --topic dynamics` |
 
 ## Reproduce all ten figures
 
@@ -31,6 +31,6 @@ Compare generated files with the [reference results](reference). Floating-point 
 
 ## Citation and license
 
-[Zenodo archive](https://doi.org/10.5281/zenodo.25784822) · [Citation metadata](CITATION.cff) · [MIT license](LICENSE)
+[Earlier Zenodo archive](https://doi.org/10.5281/zenodo.25784822) · [Citation metadata](CITATION.cff) · [MIT license](LICENSE)
 
-Include the exact Git commit when citing a checkout. The archived release may differ from the current main branch.
+Include the exact Git commit when citing a checkout. The linked archive predates v1.0.1.

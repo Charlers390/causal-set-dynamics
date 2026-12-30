@@ -17,8 +17,8 @@ import matplotlib.pyplot as plt
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PAPER_DIR = os.path.dirname(SCRIPT_DIR)
-FIG_DIR = os.path.join(PAPER_DIR, "figures")
+TOPIC_DIR = os.path.dirname(SCRIPT_DIR)
+FIG_DIR = os.path.join(TOPIC_DIR, "figures")
 OUT_JSON = os.path.join(SCRIPT_DIR, "cert_lorentzian_decoherence_and_qsg.json")
 
 
@@ -328,7 +328,7 @@ def verify_complex_qsg_and_kraus_trilemma() -> dict:
 
 
 def make_figure_2(dec_cert: dict, qsg_cert: dict) -> None:
-    """Generate publication-grade 2-panel Figure 2 for Paper III."""
+    """Generate publication-grade 2-panel Figure 2 for Dynamics."""
     plt.rcParams.update({
         "font.family": "serif",
         "font.size": 9.5,

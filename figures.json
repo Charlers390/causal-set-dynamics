@@ -1,5 +1,5 @@
 {
-  "I": {
+  "spectra": {
     "verify_quantization_interacting_qft_and_kms.py": [
       "fig4_quantization_interacting_and_kms.pdf",
       "cert_quantization_interacting_qft_and_kms.json"
@@ -17,7 +17,7 @@
       "cert_sprinkling_covariance_and_matrices.json"
     ]
   },
-  "II": {
+  "gravity": {
     "verify_conformal_boost_iruv_and_ds4.py": [
       "fig2_conformal_boost_and_ds4.pdf",
       "cert_conformal_boost_iruv_and_ds4.json"
@@ -31,7 +31,7 @@
       "cert_static_potential_spin2_and_synge.json"
     ]
   },
-  "III": {
+  "dynamics": {
     "verify_chaos_mellin_and_boost_cutoff.py": [
       "fig3_chaos_mellin_and_boost_cutoff.pdf",
       "cert_chaos_mellin_and_boost_cutoff.json"

@@ -18,8 +18,8 @@ import matplotlib.pyplot as plt
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PAPER_DIR = os.path.dirname(SCRIPT_DIR)
-FIG_DIR = os.path.join(PAPER_DIR, "figures")
+TOPIC_DIR = os.path.dirname(SCRIPT_DIR)
+FIG_DIR = os.path.join(TOPIC_DIR, "figures")
 OUT_JSON = os.path.join(SCRIPT_DIR, "cert_quasianalytic_threshold_and_discrete_gap.json")
 
 C4 = math.pi / 24.0
@@ -310,7 +310,7 @@ def verify_B_disc_gap() -> dict:
 
 
 def make_figure_2(kgap: dict, bdisc: dict) -> None:
-    """Generate publication-grade 2-panel Figure 2 for Paper I."""
+    """Generate publication-grade 2-panel Figure 2 for Spectra."""
     plt.rcParams.update({
         "font.family": "serif",
         "font.size": 9.5,

@@ -19,8 +19,8 @@ import matplotlib.pyplot as plt
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PAPER_DIR = os.path.dirname(SCRIPT_DIR)
-FIG_DIR = os.path.join(PAPER_DIR, "figures")
+TOPIC_DIR = os.path.dirname(SCRIPT_DIR)
+FIG_DIR = os.path.join(TOPIC_DIR, "figures")
 OUT_JSON = os.path.join(SCRIPT_DIR, "cert_quantization_interacting_qft_and_kms.json")
 
 C4 = math.pi / 24.0
@@ -297,7 +297,7 @@ def verify_sj_fdt_dyson_largeN_and_kms(q: list[float], a0: float, s1: float, Z1:
 
 
 def make_figure_4(q_cert: dict, s1: float, Z1: float) -> None:
-    """Generate publication-grade 2-panel Figure 4 for Paper I."""
+    """Generate publication-grade 2-panel Figure 4 for Spectra."""
     plt.rcParams.update({
         "font.family": "serif",
         "font.size": 9.5,

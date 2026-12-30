@@ -19,8 +19,8 @@ import matplotlib.pyplot as plt
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PAPER_DIR = os.path.dirname(SCRIPT_DIR)
-FIG_DIR = os.path.join(PAPER_DIR, "figures")
+TOPIC_DIR = os.path.dirname(SCRIPT_DIR)
+FIG_DIR = os.path.join(TOPIC_DIR, "figures")
 OUT_JSON = os.path.join(SCRIPT_DIR, "cert_static_potential_spin2_and_synge.json")
 
 
@@ -260,7 +260,7 @@ def verify_synge_classII_and_observational_windows(kappa_a7: float) -> dict:
 
 
 def make_figure_3(s2_cert: dict, obs_cert: dict) -> None:
-    """Generate publication-grade 2-panel Figure 3 for Paper II."""
+    """Generate publication-grade 2-panel Figure 3 for Gravity."""
     plt.rcParams.update({
         "font.family": "serif",
         "font.size": 9.5,

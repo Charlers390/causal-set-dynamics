@@ -18,8 +18,8 @@ import matplotlib.pyplot as plt
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PAPER_DIR = os.path.dirname(SCRIPT_DIR)
-FIG_DIR = os.path.join(PAPER_DIR, "figures")
+TOPIC_DIR = os.path.dirname(SCRIPT_DIR)
+FIG_DIR = os.path.join(TOPIC_DIR, "figures")
 OUT_JSON = os.path.join(SCRIPT_DIR, "cert_chaos_mellin_and_boost_cutoff.json")
 
 C4 = math.pi / 24.0
@@ -342,7 +342,7 @@ def verify_noninterval_floor_and_boost_cutoff() -> dict:
 
 
 def make_figure_3(mel_cert: dict, bc_cert: dict) -> None:
-    """Generate publication-grade 2-panel Figure 3 for Paper III."""
+    """Generate publication-grade 2-panel Figure 3 for Dynamics."""
     plt.rcParams.update({
         "font.family": "serif",
         "font.size": 9.5,

@@ -19,7 +19,7 @@ for u,v in [(R(14,5),-R(1,5)),(R(22,5),-R(3,10))]:
         Q=S.expand(Q-d*S.rf(p+1,n))
     assert Q==0
     assert -3*P.diff(p).subs(p,0)<0
-for name,row in json.loads((root.parent/'paper_i/code/rim_cover.json').read_text()).items():
+for name,row in json.loads((root.parent/'spectra/code/rim_cover.json').read_text()).items():
     last=0
     for l,r,kind,end in row['intervals']:
         assert l==last and l<r and kind in ('B>0','B<0','Re/s<0')

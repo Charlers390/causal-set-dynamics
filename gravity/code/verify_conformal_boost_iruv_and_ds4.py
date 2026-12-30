@@ -21,8 +21,8 @@ import matplotlib.pyplot as plt
 
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-PAPER_DIR = os.path.dirname(SCRIPT_DIR)
-FIG_DIR = os.path.join(PAPER_DIR, "figures")
+TOPIC_DIR = os.path.dirname(SCRIPT_DIR)
+FIG_DIR = os.path.join(TOPIC_DIR, "figures")
 OUT_JSON = os.path.join(SCRIPT_DIR, "cert_conformal_boost_iruv_and_ds4.json")
 
 C4 = math.pi / 24.0
@@ -397,7 +397,7 @@ def compute_boost_scales_and_finite_part() -> dict:
 
 
 def make_figure_2(parseval_cert: dict, fp_cert: dict) -> None:
-    """Generate publication-grade 2-panel Figure 2 for Paper II."""
+    """Generate publication-grade 2-panel Figure 2 for Gravity."""
     plt.rcParams.update({
         "font.family": "serif",
         "font.size": 9.5,
