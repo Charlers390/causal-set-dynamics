@@ -70,7 +70,7 @@ def f_sym_series_mp(s_mp: mp.mpf, q_mp: list[mp.mpf], a0_mp: mp.mpf, N_terms: in
 
 
 def verify_hermitian_pole_and_symbolic_identities(q_ex, a0_ex) -> dict:
-    """Certify unique Hermitian ghost pole of L=6*, all-loop D_UV, and R_CS = 45/56."""
+    """Locate one real-part zero for L=6* and check two algebraic identities."""
     mp.mp.dps = 40
     q_mp = [mp.mpf(str(sym.N(v, 45))) for v in q_ex]
     a0_mp = mp.mpf(str(sym.N(a0_ex, 45)))
@@ -230,9 +230,8 @@ def verify_sj_fdt_dyson_largeN_and_kms(q: list[float], a0: float, s1: float, Z1:
     assert abs(first_mom_num - first_mom_exact) / abs(first_mom_exact) < 2e-2
 
     # Formal Matsubara integral I_K(T) = int_0^inf rho_m(u) P_free(T; sqrt(u)) du
-    # At T = 60, asymptotic coefficient is pi K(0) / (3 (a0 - m2)^2)
+    # The high-temperature coefficient is pi K(0) / (3 (a0 - m2)^2)
     coeff_T2_exact = math.pi * K0 / (3.0 * (a0 - m2) ** 2)
-    T_vals = np.array([2.0, 5.0, 10.0, 20.0, 40.0, 80.0])
 
     _py_x, _py_w = np.polynomial.legendre.leggauss(80)
     _py_y = 0.5 * 40.0 * (_py_x + 1.0)
@@ -254,7 +253,7 @@ def verify_sj_fdt_dyson_largeN_and_kms(q: list[float], a0: float, s1: float, Z1:
     Z_fM = (1.0 ** 4) / ((1.0 + m2) ** 2)  # Stratum I minimal pole f_M (M=1, m^2=0.2)
     m_phys_fM = np.array([math.sqrt(m2 / (1.0 + m2))])
     sqrt_u_grid = np.sqrt(u_grid)
-    T_vals = np.array([2.0, 5.0, 10.0, 20.0, 40.0, 100.0])
+    T_vals = np.array([2.0, 5.0, 10.0, 20.0, 40.0, 80.0, 100.0])
     for T in T_vals:
         P_arr = P_free_vec(float(T), sqrt_u_grid)
         # Subtract P_free(T; 0) = pi^2 T^4 / 90 using the exact zero sum rule int rho_m du = 0
@@ -263,7 +262,9 @@ def verify_sj_fdt_dyson_largeN_and_kms(q: list[float], a0: float, s1: float, Z1:
         I_K_over_T2.append(I_K_T / (T * T))
         P_fM_over_T4.append(float(Z_fM * P_free_vec(float(T), m_phys_fM)[0] / (T ** 4)))
 
-    assert abs(I_K_over_T2[-1] - coeff_T2_exact) / coeff_T2_exact < 0.05
+    at_temperature = dict(zip(T_vals, I_K_over_T2))
+    assert len(at_temperature) == len(T_vals) == len(I_K_over_T2)
+    assert abs(at_temperature[100.0] - coeff_T2_exact) / coeff_T2_exact < 0.05
     assert abs(P_fM_over_T4[-1] - Z_fM * (math.pi ** 2 / 90.0)) < 1e-4
 
     # KMS violation at T = 1.0 on negative spectral band
@@ -286,7 +287,8 @@ def verify_sj_fdt_dyson_largeN_and_kms(q: list[float], a0: float, s1: float, Z1:
         "kms_first_moment_exact": first_mom_exact,
         "kms_first_moment_num": first_mom_num,
         "kms_T2_coeff_exact": coeff_T2_exact,
-        "kms_I_K_over_T2_at_T80": I_K_over_T2[-1],
+        "kms_I_K_over_T2_at_T80": at_temperature[80.0],
+        "kms_I_K_over_T2_at_T100": at_temperature[100.0],
         "kms_G_K_violation_T1": G_K_neg,
         "s_opt": s_opt,
         "im_feyn": im_feyn,
@@ -372,7 +374,9 @@ def main() -> None:
     print("verify_quantization_interacting_qft_and_kms.py: ALL CHECKS PASSED")
     print(f"  L=6* ghost M_g={herm['M_g']:.6f}, Z1={herm['Z1']:.6f}, R_AP(s1)={herm['R_AP_s1']:.6f}")
     print(f"  c_Sigma_min={q_cert['c_sigma_min_L6star']:.3f}, lambda_R_max={q_cert['lambda_R_max_m0p2']:.2f}, R_CS(PV)={herm['R_CS_PV_exact']}")
-    print(f"  KMS T^2 formal diag at T=80: {q_cert['kms_I_K_over_T2_at_T80']:.4f} vs exact {q_cert['kms_T2_coeff_exact']:.4f}")
+    for T in (80, 100):
+        value = q_cert[f"kms_I_K_over_T2_at_T{T}"]
+        print(f"  Formal I/T^2 at T={T}: {value:.6f} vs limit {q_cert['kms_T2_coeff_exact']:.6f}")
 
 
 if __name__ == "__main__":

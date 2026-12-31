@@ -10,3 +10,7 @@ Run `python reproduce.py --topic spectra` from the repository root. Each run wri
 | 4 | [verify_quantization_interacting_qft_and_kms.py](code/verify_quantization_interacting_qft_and_kms.py) | [JSON](../reference/spectra/cert_quantization_interacting_qft_and_kms.json) |
 
 [Stability certificate](code/certify_stability.py) · [Interval covers](../reference/spectra/rim_cover.json)
+
+## Correction to the archived temperature label
+
+The v1.0.1 field `kms_I_K_over_T2_at_T80` contained the final grid sample at T = 100. The development version evaluates both temperatures and selects each result by its temperature. The formal signed integral divided by T squared is approximately 0.573636 at T = 80 and 0.575865 at T = 100. These are finite-grid estimates. Run `python tests/verify_temperatures.py` from the repository root to check the labels and reference values.

@@ -21,7 +21,8 @@
     "kms_first_moment_exact": -14.034967787176654,
     "kms_first_moment_num": -14.034660489932222,
     "kms_T2_coeff_exact": 0.5847903244656939,
-    "kms_I_K_over_T2_at_T80": 0.5758647422624136,
+    "kms_I_K_over_T2_at_T80": 0.5736359245181291,
+    "kms_I_K_over_T2_at_T100": 0.5758647422624136,
     "kms_G_K_violation_T1": -0.5923616646477788
   }
 }
