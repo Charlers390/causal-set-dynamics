@@ -1,2 +1,2 @@
 * text=auto eol=lf
-/studies/bdg-variance-clt/reference/crossing_logs/*.log -text -whitespace
+/studies/*/reference/crossing_logs/*.log -text -whitespace

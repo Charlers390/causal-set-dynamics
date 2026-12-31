@@ -21,8 +21,8 @@ for u,v in [(R(14,5),-R(1,5)),(R(22,5),-R(3,10))]:
     assert -3*P.diff(p).subs(p,0)<0
 # The runner copies this file alongside a newly generated certificate.
 # A standalone checkout contains only the archived reference by default.
-generated = root.parent / 'studies/spectral-obstructions/code/rim_cover.json'
-reference = root.parent / 'studies/spectral-obstructions/reference/rim_cover.json'
+generated = root.parent / "studies/Spectral Obstructions, Sharp Quasianalytic Thresholds, and Discrete Gapped d'Alembertians in Four-Dimensional Causal Set Quantum Field Theory/code/rim_cover.json"
+reference = root.parent / "studies/Spectral Obstructions, Sharp Quasianalytic Thresholds, and Discrete Gapped d'Alembertians in Four-Dimensional Causal Set Quantum Field Theory/reference/rim_cover.json"
 rim_path = generated if generated.exists() else reference
 if not rim_path.is_file():
     raise FileNotFoundError(f"Missing interval cover. Checked {generated} and {reference}")

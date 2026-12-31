@@ -5,8 +5,8 @@ Numerical companion by Shiling Yan. The [kernel package](code/bdg_fluctuations/)
 ## Run from the collection root
 
 ~~~sh
-python reproduce.py --study bdg-variance-clt
-python reproduce.py --study bdg-variance-clt --full
+python reproduce.py --study "Unconditional Variance Bounds and Quantitative Central Limit Theorems for the 4D Smeared Benincasa–Dowker–Glaser Action"
+python reproduce.py --study "Unconditional Variance Bounds and Quantitative Central Limit Theorems for the 4D Smeared Benincasa–Dowker–Glaser Action" --full
 ~~~
 
 The first command runs seven checks, including arithmetic replay of the [crossing factors](reference/crossing_logs/) at L = 95 and 100. The second runs 16 checks, including live recomputation. The L = 95 calculation uses projection orders 23 and 19 with truncation 560. Keep Python assertions enabled. The root runner isolates each run under `results/`.

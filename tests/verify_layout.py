@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import re
 import sys
+from urllib.parse import quote, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -18,12 +19,13 @@ assert sorted(p.name for p in (ROOT / "studies").iterdir() if p.is_dir()) == nam
 docs = [ROOT / "README.md", ROOT / "CONTRIBUTING.md"]
 for name in names:
     study = ROOT / "studies" / name
-    assert re.fullmatch("[a-z0-9]+(-[a-z0-9]+)*", name)
-    assert f"(studies/{name}/)" in index
+    assert name in index
+    assert f"(studies/{quote(name)}/README.md)" in index
     assert (study / "reference").is_dir()
     docs.append(study / "README.md")
     guide = docs[-1].read_text(encoding="utf8")
-    assert f"--study {name}" in guide
+    assert guide.splitlines()[0] == "# " + name
+    assert f'--study "{name}"' in guide
     manifest = study / "figures.json"
     assert manifest.exists() != (study / "code/reproduce.py").exists()
     if manifest.exists():
@@ -38,8 +40,8 @@ for name in names:
 for doc in docs:
     for url in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf8")):
         if not url.startswith(("https://", "#")):
-            path = (doc.parent / url.split("#")[0]).resolve()
+            path = (doc.parent / unquote(url.split("#")[0])).resolve()
             assert ROOT in path.parents and path.exists(), (doc, url)
-logs = ROOT / "studies/bdg-variance-clt/reference/crossing_logs"
+logs = ROOT / "studies/Unconditional Variance Bounds and Quantitative Central Limit Theorems for the 4D Smeared Benincasa–Dowker–Glaser Action/reference/crossing_logs"
 assert len(list(logs.glob("*.log"))) == 13
 print("Documentation and references OK")

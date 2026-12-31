@@ -12,4 +12,4 @@ __pycache__/
 /studies/*/code/*.json
 /evidence/
 
-!/studies/bdg-variance-clt/reference/crossing_logs/*.log
+!/studies/*/reference/crossing_logs/*.log

@@ -1,6 +1,6 @@
-# Curvature-Locking Identities and Noncompact $SO^+(1,2)$ Boost Infrared–Ultraviolet Mixing in Continuum-Averaged Four-Dimensional Causal Set Gravity
+# Curvature-Locking Identities and Noncompact SO⁺(1,2) Boost Infrared–Ultraviolet Mixing in Continuum-Averaged Four-Dimensional Causal Set Gravity
 
-Run `python reproduce.py --study curvature-locking` from the repository root. Each run writes figures and JSON into a new subdirectory of `results/`.
+Run `python reproduce.py --study "Curvature-Locking Identities and Noncompact SO⁺(1,2) Boost Infrared–Ultraviolet Mixing in Continuum-Averaged Four-Dimensional Causal Set Gravity"` from the repository root. Each run writes figures and JSON into a new subdirectory of `results/`.
 
 | Figure | Generator | Reference data |
 |---|---|---|

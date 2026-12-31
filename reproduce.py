@@ -10,10 +10,16 @@ from tempfile import mkdtemp
 
 ROOT = Path(__file__).resolve().parent
 STUDIES = ROOT / "studies"
+TITLES = {
+    "bdg-variance-clt": "Unconditional Variance Bounds and Quantitative Central Limit Theorems for the 4D Smeared Benincasa–Dowker–Glaser Action",
+    "curvature-locking": "Curvature-Locking Identities and Noncompact SO⁺(1,2) Boost Infrared–Ultraviolet Mixing in Continuum-Averaged Four-Dimensional Causal Set Gravity",
+    "path-integral-obstructions": "Nonperturbative Path-Integral Obstructions, Leading Poisson Variance, and Boost-Cutoff Transitions in Four-Dimensional Causal Set Dynamics",
+    "spectral-obstructions": "Spectral Obstructions, Sharp Quasianalytic Thresholds, and Discrete Gapped d'Alembertians in Four-Dimensional Causal Set Quantum Field Theory"
+}
 ALIASES = {
-    "spectra": "spectral-obstructions",
-    "gravity": "curvature-locking",
-    "dynamics": "path-integral-obstructions",
+    "spectra": TITLES["spectral-obstructions"],
+    "gravity": TITLES["curvature-locking"],
+    "dynamics": TITLES["path-integral-obstructions"],
 }
 
 
@@ -41,13 +47,13 @@ def run_study(name, work, figures, full):
         return
 
     (dst / "figures").mkdir()
-    if name == "spectral-obstructions":
+    if (code / "certify_stability.py").is_file():
         run(code / "certify_stability.py")
         test = work / "tests/verify_repairs.py"
         test.parent.mkdir(exist_ok=True)
         shutil.copyfile(ROOT / "tests" / test.name, test)
         run(test)
-    if name == "curvature-locking":
+    if (code / "recompute_J.py").is_file():
         run(code / "recompute_J.py")
     if figures:
         manifest = json.loads((src / "figures.json").read_text(encoding="utf8"))
@@ -60,6 +66,8 @@ def run_study(name, work, figures, full):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     if not __debug__:
         raise RuntimeError("Enable assertions")
     names = discover()
@@ -67,7 +75,7 @@ def main():
     parser.add_argument("--list", action="store_true", help="show available studies")
     parser.add_argument("--version", action="version", version="causal-set-dynamics (development)")
     select = parser.add_mutually_exclusive_group()
-    select.add_argument("--study", choices=names, help="run one study, including its figures")
+    select.add_argument("--study", type=lambda value: TITLES.get(value, value), choices=names, help="run one study, including its figures")
     select.add_argument("--topic", choices=ALIASES, help=argparse.SUPPRESS)
     parser.add_argument("--full", action="store_true",
                         help="include figures and live certificate recomputation")

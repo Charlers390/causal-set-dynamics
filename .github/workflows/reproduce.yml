@@ -20,13 +20,13 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
           cache: pip
-          cache-dependency-path: studies/bdg-variance-clt/requirements-reference.txt
+          cache-dependency-path: studies/Unconditional Variance Bounds and Quantitative Central Limit Theorems for the 4D Smeared Benincasa–Dowker–Glaser Action/requirements-reference.txt
       - run: python tests/verify_layout.py
       - run: python -m pip install --upgrade "pip>=23"
       - run: python -m pip install -r requirements-reference.txt -e .
-        working-directory: studies/bdg-variance-clt
-      - run: python reproduce.py --study bdg-variance-clt
+        working-directory: studies/Unconditional Variance Bounds and Quantitative Central Limit Theorems for the 4D Smeared Benincasa–Dowker–Glaser Action
+      - run: python reproduce.py --study "Unconditional Variance Bounds and Quantitative Central Limit Theorems for the 4D Smeared Benincasa–Dowker–Glaser Action"
       - run: python -m unittest discover -s tests -v
-        working-directory: studies/bdg-variance-clt/code
+        working-directory: studies/Unconditional Variance Bounds and Quantitative Central Limit Theorems for the 4D Smeared Benincasa–Dowker–Glaser Action/code
       - if: github.event_name == 'workflow_dispatch'
-        run: python reproduce.py --study bdg-variance-clt --full
+        run: python reproduce.py --study "Unconditional Variance Bounds and Quantitative Central Limit Theorems for the 4D Smeared Benincasa–Dowker–Glaser Action" --full
