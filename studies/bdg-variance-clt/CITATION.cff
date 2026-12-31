@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this software version when using these numerical certificates."
+title: "BDG fluctuations: numerical certificates for the four-dimensional smeared action"
+type: software
+authors:
+  - family-names: "Yan"
+    given-names: "Shiling"
+    orcid: "https://orcid.org/0009-0000-4928-6685"
+    affiliation: "Independent Researcher, Bengbu, Anhui, China"
+license: MIT
+version: "1.0.1"
+doi: "10.5281/zenodo.25523306"
+repository-code: "https://github.com/Charlers390/bdg-fluctuations-math"

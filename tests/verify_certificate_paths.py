@@ -11,8 +11,8 @@ repo = Path(__file__).resolve().parent.parent
 with tempfile.TemporaryDirectory() as tmp:
     base = Path(tmp)
     test = base / "tests/verify_repairs.py"
-    ref = base / "reference/spectra/rim_cover.json"
-    fresh = base / "spectra/code/rim_cover.json"
+    ref = base / "studies/spectral-obstructions/reference/rim_cover.json"
+    fresh = base / "studies/spectral-obstructions/code/rim_cover.json"
     for f in (test, ref, fresh):
         f.parent.mkdir(parents=True)
     for f in (test, ref):
@@ -24,19 +24,19 @@ with tempfile.TemporaryDirectory() as tmp:
         assert (q.returncode == 0) == valid and marker in q.stdout.replace("\\", "/"), q.stdout
         print("PASS", marker, "accepted" if valid else "rejected")
 
-    check(True, "reference/spectra/rim_cover.json")
+    check(True, "studies/spectral-obstructions/reference/rim_cover.json")
     fresh.write_text("{}", encoding="utf8")
     check(False, "Missing or unexpected kernels")
     shutil.copyfile(ref, fresh)
     ref.write_text("{}", encoding="utf8")
-    check(True, "spectra/code/rim_cover.json")
+    check(True, "studies/spectral-obstructions/code/rim_cover.json")
     fresh.unlink()
     ref.unlink()
     check(False, "Missing interval cover")
 
     # Exercise only the exceptional path in a disposable instrumented copy.
     # A zero test polynomial forces the first bin to remain unresolved.
-    src = (repo / "spectra/code/certify_stability.py").read_text(encoding="utf8")
+    src = (repo / "studies/spectral-obstructions/code/certify_stability.py").read_text(encoding="utf8")
     original = "classify(i,i+4,poly(B)(h),poly(D)(h),i+2,0)"
     assert src.count(original) == 1
     code = src.replace(original, "classify(0,4,lambda x: a(0),poly(D)(h),2,41)")

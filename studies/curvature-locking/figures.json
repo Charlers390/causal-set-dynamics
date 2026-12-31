@@ -1,0 +1,14 @@
+{
+  "verify_curvature_locking_and_quadratic_gravity.py": [
+    "fig1_curvature_locking_and_mass_ratio.pdf",
+    "cert_curvature_locking_and_quadratic_gravity.json"
+  ],
+  "verify_conformal_boost_iruv_and_ds4.py": [
+    "fig2_conformal_boost_and_ds4.pdf",
+    "cert_conformal_boost_iruv_and_ds4.json"
+  ],
+  "verify_static_potential_spin2_and_synge.py": [
+    "fig3_spin2_antigravity_and_synge.pdf",
+    "cert_static_potential_spin2_and_synge.json"
+  ]
+}

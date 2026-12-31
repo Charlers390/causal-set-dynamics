@@ -1,55 +1,54 @@
 # Causal-set dynamics
 
-Reproduction code and numerical reference results for three studies by Shiling Yan. Each study links its figures to the Python programs and corresponding JSON data.
+Research software and numerical reference data for causal-set theory by Shiling Yan. Each directory under [studies](studies/) corresponds to one manuscript. It contains the code, numerical inputs or reference outputs, and a guide to the relevant results. Manuscripts and submission files are kept separately.
 
-| Study | Computations | Command |
+## Studies
+
+| Short title | Results and source files | Run from this directory |
 | --- | --- | --- |
-| [Spectra](spectra/README.md) | Retarded operators, spectral gaps, sprinkling covariance and scalar fields | `python reproduce.py --topic spectra` |
-| [Gravity](gravity/README.md) | Curvature locking, conformal boost integrals and static response | `python reproduce.py --topic gravity` |
-| [Dynamics](dynamics/README.md) | Layered orders, Poisson fluctuations and quantum sequential growth | `python reproduce.py --topic dynamics` |
+| [BDG variance and CLTs](studies/bdg-variance-clt/) | Variance bounds, crossing certificates and quantitative central limit theorems for the smeared BDG action | `python reproduce.py --study bdg-variance-clt` |
+| [Spectral obstructions](studies/spectral-obstructions/) | Retarded operators, quasianalytic thresholds and discrete gapped d'Alembertians | `python reproduce.py --study spectral-obstructions` |
+| [Curvature locking](studies/curvature-locking/) | Local identities, boost integrals and static response | `python reproduce.py --study curvature-locking` |
+| [Path-integral obstructions](studies/path-integral-obstructions/) | Layered orders, Poisson variance, boost cutoffs and growth histories | `python reproduce.py --study path-integral-obstructions` |
 
-## Reproduce all ten figures
+## Getting started
 
-Use a virtual environment. The reference environment is CPython 3.9.7 on Windows. No TeX installation or manuscript files are required.
+Use a virtual environment with assertions enabled. The reference environment uses CPython 3.9.7 and [pinned dependencies](requirements.txt). The interval calculations need an installation of python-flint 0.6.0 compatible with the interpreter and operating system.
 
 ~~~sh
 python -m venv .venv
-# Windows PowerShell
+# PowerShell
 .venv\Scripts\Activate.ps1
 # On Linux or macOS use source .venv/bin/activate instead
+python -m pip install --upgrade "pip>=23"
 python -m pip install -r requirements.txt
-python reproduce.py --full
+python reproduce.py --list
 ~~~
 
-The runner prints a new results directory for each invocation. Within it, each study has a figures directory for PDFs and a code directory for scripts and JSON. The [figure manifest](figures.json) records the exact filenames. The runner checks PDF headers and parses the numerical outputs. The scripts use assertions, so keep Python optimization disabled.
+Run one study with the command in the table. The BDG command runs seven checks, including a replay of archived crossing factors. Add `--full` for all 16 checks including live recomputation at L = 95 and 100. The other three commands regenerate each study's figures and numerical outputs.
 
-## Core checks
+| Command | Scope |
+| --- | --- |
+| `python reproduce.py` | BDG fast checks, interval covers, algebraic regressions, Theorem J and independent diagnostics |
+| `python reproduce.py --full` | Core checks, live BDG calculations and all ten figure programs |
+| `python scripts/check_proofs.py` | Supplementary interval, tensor, angular and algebra checks |
+| `python tests/verify_layout.py` | Study manifests, reference paths and documentation links |
 
-Run `python reproduce.py` for the two interval covers, [regression checks](tests/verify_repairs.py), Theorem J and [independent calculations](scripts/independent.py). The full run includes these checks. The regression suite also enumerates naturally labelled directed acyclic graphs through five vertices and groups them by transitive closure.
+Outputs go to a new `results/run-*/` directory. Each study writes below `studies/<short-title>/` inside that run. The BDG summary is in `code/data/`. Figure PDFs are in `figures/` and the corresponding JSON files are in `code/`. The figure runner checks that each PDF has a PDF header and each JSON file parses. Compare numerical values with the study's `reference/` directory. Floating-point quadratures can vary by platform.
 
-Compare generated files with the [reference results](reference). Floating-point quadratures can vary across platforms. The Arb checks use 768-bit arithmetic for two specified kernels. The static response uses a reduced model. The timelike bulk calculations do not determine the complete finite-volume variance.
+## Verification
 
-## Standalone checks and interval certificates
+The [shared checks](scripts/) span several studies. They cover [root enclosures](scripts/root_brackets.py), the [tensor profile](scripts/tensor_exact.py), the [angular limit](scripts/band_limit.py) and [finite identities](scripts/check_identities.py). The [independent calculations](scripts/independent.py) have a [text reference](reference/independent.txt). The active interval tests need Arb. Floating-point samples alone cannot certify interval bounds or asymptotic statements.
 
-Run `python tests/verify_repairs.py` from the repository root to check the structure of both covers and the algebraic regressions. It reads `spectra/code/rim_cover.json` if generated locally, otherwise `reference/spectra/rim_cover.json`. A malformed generated file fails the check. The structural test alone cannot certify the interval inequalities. Run `python tests/verify_certificate_paths.py` to exercise missing, invalid and freshly generated covers and an intentionally unresolved zero-endpoint bin in a temporary copy.
-
-Run `python reproduce.py` to regenerate the certificates using Arb and test the fresh output in `results/run-*/spectra/code/`. Running `python spectra/code/certify_stability.py` directly writes beside the script. Neither command overwrites the versioned reference.
-
-The certificate and root checks require the pinned `python-flint==0.6.0`. In the reference CPython 3.9 environment, use `python -m pip install --only-binary=:all: python-flint==0.6.0` followed by `python -m pip install -r requirements.txt`. If the wheel is unavailable, use a supported interpreter and platform before claiming a successful certificate run. Floating-point diagnostics cannot replace interval enclosures.
-
-## Additional proof checks
-
-Run `python scripts/check_proofs.py` with the same requirements and assertions enabled. These scripts are additions to the development branch and are separate from the v1.0.1 archive.
-
-- [Root enclosures](scripts/root_brackets.py) verifies all four reported sign intervals for the static model using 128-bit Arb arithmetic with analytic quadrature and tail bounds.
-- [Tensor coefficient](scripts/tensor_exact.py) compares symbolic beta integrals with quadrature for the conditional tensor profile.
-- [Angular limit](scripts/band_limit.py) samples the first-component angular calculation at fixed coordinates.
-- [Identity checks](scripts/check_identities.py) tests moment arrays, spectral scaling examples, thermal reflection, conformal transfer, naturally labelled orders through six elements, the two transition equations and height-two amplitudes.
-
-The finite examples and floating-point diagnostics do not certify the asymptotic theorems. The archived figure code is unchanged in this update.
+The per-study guides document additional tests, mathematical assumptions and the connection between each calculation and the manuscript. The [layout guide](CONTRIBUTING.md) explains how to add a study without renumbering existing directories.
 
 ## Citation and license
 
-[Archived version 1.0.1](https://doi.org/10.5281/zenodo.25785357) | [Citation metadata](CITATION.cff) | [MIT license](LICENSE)
+Use the archive corresponding to the calculations you used. For development changes, report the exact Git commit as well.
 
-For the additional checks, also identify the exact Git commit used.
+| Software archive | Applies to |
+| --- | --- |
+| [BDG fluctuations v1.0.1](https://doi.org/10.5281/zenodo.25523306) | BDG variance and CLT certificates from the [standalone project](https://github.com/Charlers390/bdg-fluctuations-math/tree/384e6437440008a0978fba4d3de1f0d0d9777a87) |
+| [Causal-set dynamics v1.0.1](https://doi.org/10.5281/zenodo.25785357) | Original spectral, curvature and path-integral calculations in the [three-study release](https://github.com/Charlers390/causal-set-dynamics/tree/v1.0.1) |
+
+The directory reorganization, supplementary checks and [temperature correction](studies/spectral-obstructions/README.md) postdate that three-study release. Neither DOI identifies the combined checkout. [Citation metadata](CITATION.cff) · [MIT license](LICENSE)

@@ -1,0 +1,14 @@
+{
+  "verify_poset_phase_obstructions.py": [
+    "fig1_poset_phase_obstructions.pdf",
+    "cert_poset_phase_obstructions.json"
+  ],
+  "verify_lorentzian_decoherence_and_qsg.py": [
+    "fig2_decoherence_and_qsg.pdf",
+    "cert_lorentzian_decoherence_and_qsg.json"
+  ],
+  "verify_chaos_mellin_and_boost_cutoff.py": [
+    "fig3_chaos_mellin_and_boost_cutoff.pdf",
+    "cert_chaos_mellin_and_boost_cutoff.json"
+  ]
+}

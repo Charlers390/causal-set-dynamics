@@ -1,0 +1,32 @@
+name: Study layout and BDG certificates
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    # Both Python versions have x64 builds for Ubuntu 24.04. Python 3.9 lacks a 26.04 build.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: studies/bdg-variance-clt/requirements-reference.txt
+      - run: python tests/verify_layout.py
+      - run: python -m pip install --upgrade "pip>=23"
+      - run: python -m pip install -r requirements-reference.txt -e .
+        working-directory: studies/bdg-variance-clt
+      - run: python reproduce.py --study bdg-variance-clt
+      - run: python -m unittest discover -s tests -v
+        working-directory: studies/bdg-variance-clt/code
+      - if: github.event_name == 'workflow_dispatch'
+        run: python reproduce.py --study bdg-variance-clt --full

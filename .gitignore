@@ -9,5 +9,7 @@ __pycache__/
 .env
 
 /results/
-/*/code/*.json
+/studies/*/code/*.json
 /evidence/
+
+!/studies/bdg-variance-clt/reference/crossing_logs/*.log

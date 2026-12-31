@@ -1,13 +1,10 @@
 cff-version: 1.2.0
-message: "Cite the archived release by DOI. For additional checks also report the Git commit."
 type: software
-version: "1.0.1"
-title: "Causal-set dynamics: numerical checks and reproducible calculations"
 authors:
   - family-names: Yan
     given-names: Shiling
     orcid: "https://orcid.org/0009-0000-4928-6685"
 repository-code: "https://github.com/Charlers390/causal-set-dynamics"
 license: MIT
-doi: "10.5281/zenodo.25785357"
-url: "https://doi.org/10.5281/zenodo.25785357"
+title: "Causal-set dynamics: research software and numerical certificates"
+message: "Cite the study archive listed in README.md and the Git commit used for development changes."
