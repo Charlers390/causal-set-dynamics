@@ -19,4 +19,4 @@ The v1.0.1 field `kms_I_K_over_T2_at_T80` contained the final grid sample at T =
 
 Run `python tests/verify_repairs.py` from the collection root to inspect the cover structure and algebraic regressions. The test checks a generated code/rim_cover.json first and otherwise uses the versioned reference. Run `python tests/verify_certificate_paths.py` for missing, invalid and unresolved cases. To regenerate the inequalities with 768-bit Arb arithmetic use the study command above. An existing reference file alone cannot establish the inequalities.
 
-[Original numerical archive](https://doi.org/10.5281/zenodo.25785357) · [Study manifest](figures.json) · [Collection index](../../README.md) · [MIT license](../../LICENSE)
+[Software archive v1.1.0](https://doi.org/10.5281/zenodo.25833563) · [Study manifest](figures.json) · [Collection index](../../README.md) · [MIT license](../../LICENSE)

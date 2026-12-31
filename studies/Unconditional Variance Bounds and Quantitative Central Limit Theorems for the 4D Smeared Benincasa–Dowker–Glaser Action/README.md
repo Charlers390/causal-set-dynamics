@@ -30,11 +30,11 @@ The 54 unit tests cover identities, arithmetic and regressions. The runner write
 
 The corrected certificate uses degree 72 and bounds the exponential remainder with 2R because U + V − eps v can exceed one for partially retained overlaps. The polynomial still uses R. Run `python -m certificates.cert_thm4_crossing_negative` inside the code directory. Its upper bound is −3302213/1000000.
 
-## Provenance and citation
+## Citation and license
 
-Imported from [bdg-fluctuations-math v1.0.1](https://github.com/Charlers390/bdg-fluctuations-math/tree/384e6437440008a0978fba4d3de1f0d0d9777a87). The collection relocates the modules, tests and crossing inputs, renames the runner and adapts the workflow. The 13 archived logs are preserved. Cite the [corrected software archive](https://doi.org/10.5281/zenodo.25523306) and identify the collection commit for this layout. The [v1.0.0 baseline](https://doi.org/10.5281/zenodo.25451705) predates the correction.
+S. Yan. Causal-set dynamics: research software and numerical certificates. Zenodo, software, version 1.1.0, 2026. [https://doi.org/10.5281/zenodo.25833563](https://doi.org/10.5281/zenodo.25833563)
 
-[Citation metadata](CITATION.cff) · [MIT license](LICENSE) · [Collection index](../../README.md)
+[Citation metadata](../../CITATION.cff) | [MIT license](LICENSE) | [Collection index](../../README.md)
 
 ## Theorem-to-certificate map
 

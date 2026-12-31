@@ -44,11 +44,6 @@ The per-study guides document additional tests, mathematical assumptions and the
 
 ## Citation and license
 
-For the combined collection cite [version 1.1.0](https://github.com/Charlers390/causal-set-dynamics/releases/tag/v1.1.0). For the original studies use the corresponding archive below. For development changes, report the exact Git commit as well.
+S. Yan. Causal-set dynamics: research software and numerical certificates. Zenodo, software, version 1.1.0, 2026. [https://doi.org/10.5281/zenodo.25833563](https://doi.org/10.5281/zenodo.25833563)
 
-| Software archive | Applies to |
-| --- | --- |
-| [BDG fluctuations v1.0.1](https://doi.org/10.5281/zenodo.25523306) | BDG variance and CLT certificates from the [standalone project](https://github.com/Charlers390/bdg-fluctuations-math/tree/384e6437440008a0978fba4d3de1f0d0d9777a87) |
-| [Causal-set dynamics v1.0.1](https://doi.org/10.5281/zenodo.25785357) | Original spectral, curvature and path-integral calculations in the [three-study release](https://github.com/Charlers390/causal-set-dynamics/tree/v1.0.1) |
-
-The directory reorganization, supplementary checks and [temperature correction](studies/Spectral%20Obstructions%2C%20Sharp%20Quasianalytic%20Thresholds%2C%20and%20Discrete%20Gapped%20d%27Alembertians%20in%20Four-Dimensional%20Causal%20Set%20Quantum%20Field%20Theory/README.md) postdate that three-study release. Neither DOI identifies the combined checkout. [Citation metadata](CITATION.cff) · [MIT license](LICENSE)
+[Citation metadata](CITATION.cff) | [MIT license](LICENSE)
