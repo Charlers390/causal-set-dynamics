@@ -44,7 +44,7 @@ The per-study guides document additional tests, mathematical assumptions and the
 
 ## Citation and license
 
-Use the archive corresponding to the calculations you used. For development changes, report the exact Git commit as well.
+For the combined collection cite [version 1.1.0](https://github.com/Charlers390/causal-set-dynamics/releases/tag/v1.1.0). For the original studies use the corresponding archive below. For development changes, report the exact Git commit as well.
 
 | Software archive | Applies to |
 | --- | --- |

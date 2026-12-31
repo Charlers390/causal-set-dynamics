@@ -73,7 +73,7 @@ def main():
     names = discover()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list", action="store_true", help="show available studies")
-    parser.add_argument("--version", action="version", version="causal-set-dynamics (development)")
+    parser.add_argument("--version", action="version", version="causal-set-dynamics v1.1.0")
     select = parser.add_mutually_exclusive_group()
     select.add_argument("--study", type=lambda value: TITLES.get(value, value), choices=names, help="run one study, including its figures")
     select.add_argument("--topic", choices=ALIASES, help=argparse.SUPPRESS)
