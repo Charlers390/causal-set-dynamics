@@ -1,4 +1,6 @@
 """All-mass rim covers for the two specified kernels. python-flint==0.6.0.
+Writes rim_cover.json next to this script. The runner executes a copy
+inside results/. The separately versioned reference is never overwritten.
 Do not run with -O. See README.md.
 """
 import sys,json
@@ -59,6 +61,7 @@ def check(u,v):
         D.append(f*(Jp/2-J*(c.log()/2+2*a(2).log()+a(m+1).digamma()+a(m+2).digamma())))
     rows=[]
     def classify(left,right,H,G,center,depth):
+        val = None  # log(s) is not evaluated on a bin touching zero.
         x=a((left+right)/2,(right-left)/2)
         dx=a((left+right)/2-center,(right-left)/2)
         b=H(dx)+error
@@ -73,7 +76,8 @@ def check(u,v):
             if val<0:
                 rows.append([left,right,'Re/s<0',str(val.upper().str(10))])
                 return
-        if depth>40:raise ValueError((left,right,b,val))
+        if depth>40:
+            raise ValueError("Unresolved rim interval", left, right, b, val)
         mid=(left+right)/2
         classify(left,mid,H,G,center,depth+1)
         classify(mid,right,H,G,center,depth+1)

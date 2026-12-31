@@ -19,7 +19,19 @@ for u,v in [(R(14,5),-R(1,5)),(R(22,5),-R(3,10))]:
         Q=S.expand(Q-d*S.rf(p+1,n))
     assert Q==0
     assert -3*P.diff(p).subs(p,0)<0
-for name,row in json.loads((root.parent/'spectra/code/rim_cover.json').read_text()).items():
+# The runner copies this file alongside a newly generated certificate.
+# A standalone checkout contains only the archived reference by default.
+generated = root.parent / 'spectra/code/rim_cover.json'
+reference = root.parent / 'reference/spectra/rim_cover.json'
+rim_path = generated if generated.exists() else reference
+if not rim_path.is_file():
+    raise FileNotFoundError(f"Missing interval cover. Checked {generated} and {reference}")
+print('Checking interval cover:', rim_path.relative_to(root.parent))
+covers = json.loads(rim_path.read_text(encoding='utf8'))
+assert set(covers) == {'L6', 'L6star'}, 'Missing or unexpected kernels'
+for name,row in covers.items():
+    assert row['radius'] == {'L6': 64, 'L6star': 80}[name]
+    assert row['first_omitted'] >= 320 and row['intervals']
     last=0
     for l,r,kind,end in row['intervals']:
         assert l==last and l<r and kind in ('B>0','B<0','Re/s<0')

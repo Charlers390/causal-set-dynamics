@@ -29,6 +29,14 @@ Run `python reproduce.py` for the two interval covers, [regression checks](tests
 
 Compare generated files with the [reference results](reference). Floating-point quadratures can vary across platforms. The Arb checks use 768-bit arithmetic for two specified kernels. The static response uses a reduced model. The timelike bulk calculations do not determine the complete finite-volume variance.
 
+## Standalone checks and interval certificates
+
+Run `python tests/verify_repairs.py` from the repository root to check the structure of both covers and the algebraic regressions. It reads `spectra/code/rim_cover.json` if generated locally, otherwise `reference/spectra/rim_cover.json`. A malformed generated file fails the check. The structural test alone cannot certify the interval inequalities. Run `python tests/verify_certificate_paths.py` to exercise missing, invalid and freshly generated covers and an intentionally unresolved zero-endpoint bin in a temporary copy.
+
+Run `python reproduce.py` to regenerate the certificates using Arb and test the fresh output in `results/run-*/spectra/code/`. Running `python spectra/code/certify_stability.py` directly writes beside the script. Neither command overwrites the versioned reference.
+
+The certificate and root checks require the pinned `python-flint==0.6.0`. In the reference CPython 3.9 environment, use `python -m pip install --only-binary=:all: python-flint==0.6.0` followed by `python -m pip install -r requirements.txt`. If the wheel is unavailable, use a supported interpreter and platform before claiming a successful certificate run. Floating-point diagnostics cannot replace interval enclosures.
+
 ## Additional proof checks
 
 Run `python scripts/check_proofs.py` with the same requirements and assertions enabled. These scripts are additions to the development branch and are separate from the v1.0.1 archive.
