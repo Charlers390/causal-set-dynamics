@@ -1,4 +1,4 @@
-# Causal-set dynamics v1.0.1
+# Causal-set dynamics
 
 Reproduction code and numerical reference results for three studies by Shiling Yan. Each study links its figures to the Python programs and corresponding JSON data.
 
@@ -29,8 +29,19 @@ Run `python reproduce.py` for the two interval covers, [regression checks](tests
 
 Compare generated files with the [reference results](reference). Floating-point quadratures can vary across platforms. The Arb checks use 768-bit arithmetic for two specified kernels. The static response uses a reduced model. The timelike bulk calculations do not determine the complete finite-volume variance.
 
+## Additional proof checks
+
+Run `python scripts/check_proofs.py` with the same requirements and assertions enabled. These scripts are additions to the development branch and are separate from the v1.0.1 archive.
+
+- [Root enclosures](scripts/root_brackets.py) verifies all four reported sign intervals for the static model using 128-bit Arb arithmetic with analytic quadrature and tail bounds.
+- [Tensor coefficient](scripts/tensor_exact.py) compares symbolic beta integrals with quadrature for the conditional tensor profile.
+- [Angular limit](scripts/band_limit.py) samples the first-component angular calculation at fixed coordinates.
+- [Identity checks](scripts/check_identities.py) tests moment arrays, spectral scaling examples, thermal reflection, conformal transfer, naturally labelled orders through six elements, the two transition equations and height-two amplitudes.
+
+The finite examples and floating-point diagnostics do not certify the asymptotic theorems. The archived figure code is unchanged in this update.
+
 ## Citation and license
 
-[Earlier Zenodo archive](https://doi.org/10.5281/zenodo.25784822) · [Citation metadata](CITATION.cff) · [MIT license](LICENSE)
+[Archived version 1.0.1](https://doi.org/10.5281/zenodo.25785357) | [Citation metadata](CITATION.cff) | [MIT license](LICENSE)
 
-Include the exact Git commit when citing a checkout. The linked archive predates v1.0.1.
+For the additional checks, also identify the exact Git commit used.
