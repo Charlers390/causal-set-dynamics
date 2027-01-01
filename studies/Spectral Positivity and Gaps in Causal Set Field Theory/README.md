@@ -1,6 +1,6 @@
-# Spectral Obstructions, Sharp Quasianalytic Thresholds, and Discrete Gapped d'Alembertians in Four-Dimensional Causal Set Quantum Field Theory
+# Spectral Positivity and Gaps in Causal Set Field Theory
 
-Run `python reproduce.py --study "Spectral Obstructions, Sharp Quasianalytic Thresholds, and Discrete Gapped d'Alembertians in Four-Dimensional Causal Set Quantum Field Theory"` from the repository root. Each run writes figures and JSON into a new subdirectory of `results/`.
+Run `python reproduce.py --study "Spectral Positivity and Gaps in Causal Set Field Theory"` from the repository root. Each run writes figures and JSON into a new subdirectory of `results/`.
 
 | Figure | Generator | Reference data |
 |---|---|---|

@@ -7,9 +7,9 @@ Research software and numerical reference data for causal-set theory by Shiling 
 | Manuscript title and instructions | Calculations |
 | --- | --- |
 | [Unconditional Variance Bounds and Quantitative Central Limit Theorems for the 4D Smeared Benincasa–Dowker–Glaser Action](studies/Unconditional%20Variance%20Bounds%20and%20Quantitative%20Central%20Limit%20Theorems%20for%20the%204D%20Smeared%20Benincasa%E2%80%93Dowker%E2%80%93Glaser%20Action/README.md) | Variance bounds, crossing certificates and quantitative central limit theorems for the smeared BDG action |
-| [Spectral Obstructions, Sharp Quasianalytic Thresholds, and Discrete Gapped d'Alembertians in Four-Dimensional Causal Set Quantum Field Theory](studies/Spectral%20Obstructions%2C%20Sharp%20Quasianalytic%20Thresholds%2C%20and%20Discrete%20Gapped%20d%27Alembertians%20in%20Four-Dimensional%20Causal%20Set%20Quantum%20Field%20Theory/README.md) | Retarded operators, quasianalytic thresholds and discrete gapped d'Alembertians |
-| [Curvature-Locking Identities and Noncompact SO⁺(1,2) Boost Infrared–Ultraviolet Mixing in Continuum-Averaged Four-Dimensional Causal Set Gravity](studies/Curvature-Locking%20Identities%20and%20Noncompact%20SO%E2%81%BA%281%2C2%29%20Boost%20Infrared%E2%80%93Ultraviolet%20Mixing%20in%20Continuum-Averaged%20Four-Dimensional%20Causal%20Set%20Gravity/README.md) | Local identities, boost integrals and static response |
-| [Nonperturbative Path-Integral Obstructions, Leading Poisson Variance, and Boost-Cutoff Transitions in Four-Dimensional Causal Set Dynamics](studies/Nonperturbative%20Path-Integral%20Obstructions%2C%20Leading%20Poisson%20Variance%2C%20and%20Boost-Cutoff%20Transitions%20in%20Four-Dimensional%20Causal%20Set%20Dynamics/README.md) | Layered orders, Poisson variance, boost cutoffs and growth histories |
+| [Spectral Positivity and Gaps in Causal Set Field Theory](studies/Spectral%20Positivity%20and%20Gaps%20in%20Causal%20Set%20Field%20Theory/README.md) | Retarded operators, quasianalytic thresholds and discrete gapped d'Alembertians |
+| [Boost-Induced Infrared Sensitivity in Causal Set Gravity](studies/Boost-Induced%20Infrared%20Sensitivity%20in%20Causal%20Set%20Gravity/README.md) | Local identities, boost integrals and static response |
+| [Phase Transitions and Action Fluctuations in Causal Set Dynamics](studies/Phase%20Transitions%20and%20Action%20Fluctuations%20in%20Causal%20Set%20Dynamics/README.md) | Layered orders, Poisson variance, boost cutoffs and growth histories |
 
 ## Getting started
 
@@ -25,7 +25,7 @@ python -m pip install -r requirements.txt
 python reproduce.py --list
 ~~~
 
-Open a title above for its exact command. Pass the full title in double quotes after `--study`. On Windows use a short checkout path such as `D:\cst` to leave room for the full titles. The BDG command runs seven checks, including a replay of archived crossing factors. Add `--full` for all 16 checks including live recomputation at L = 95 and 100. The other three commands regenerate each study's figures and numerical outputs.
+Use a stable topic command such as `python reproduce.py --topic spectra`, `--topic gravity` or `--topic dynamics`. Open a title above for its full command. Pass the full title in double quotes after `--study`. On Windows use a short checkout path such as `D:\cst` to leave room for the full titles. The BDG command runs seven checks, including a replay of archived crossing factors. Add `--full` for all 16 checks including live recomputation at L = 95 and 100. The other three commands regenerate each study's figures and numerical outputs.
 
 | Command | Scope |
 | --- | --- |
@@ -45,6 +45,10 @@ The proof suite also checks [moment transforms and pressure](scripts/moment_chec
 The per-study guides document additional tests, mathematical assumptions and the connection between each calculation and the manuscript. The [layout guide](CONTRIBUTING.md) explains how to add a study without renumbering existing directories.
 
 ## Citation and license
+
+Release [v1.3.0](https://github.com/Charlers390/causal-set-dynamics/releases/tag/v1.3.0) uses the revised study titles.
+
+Archived calculations cited in the manuscripts
 
 S. Yan. Causal-set dynamics: research software and numerical certificates. Zenodo, software, version 1.2.0, 2027. [https://doi.org/10.5281/zenodo.25855819](https://doi.org/10.5281/zenodo.25855819)
 

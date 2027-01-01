@@ -1,6 +1,6 @@
-# Nonperturbative Path-Integral Obstructions, Leading Poisson Variance, and Boost-Cutoff Transitions in Four-Dimensional Causal Set Dynamics
+# Phase Transitions and Action Fluctuations in Causal Set Dynamics
 
-Run `python reproduce.py --study "Nonperturbative Path-Integral Obstructions, Leading Poisson Variance, and Boost-Cutoff Transitions in Four-Dimensional Causal Set Dynamics"` from the repository root. Each run writes figures and JSON into a new subdirectory of `results/`.
+Run `python reproduce.py --study "Phase Transitions and Action Fluctuations in Causal Set Dynamics"` from the repository root. Each run writes figures and JSON into a new subdirectory of `results/`.
 
 | Figure | Generator | Reference data |
 |---|---|---|

@@ -12,9 +12,9 @@ ROOT = Path(__file__).resolve().parent
 STUDIES = ROOT / "studies"
 TITLES = {
     "bdg-variance-clt": "Unconditional Variance Bounds and Quantitative Central Limit Theorems for the 4D Smeared Benincasa–Dowker–Glaser Action",
-    "curvature-locking": "Curvature-Locking Identities and Noncompact SO⁺(1,2) Boost Infrared–Ultraviolet Mixing in Continuum-Averaged Four-Dimensional Causal Set Gravity",
-    "path-integral-obstructions": "Nonperturbative Path-Integral Obstructions, Leading Poisson Variance, and Boost-Cutoff Transitions in Four-Dimensional Causal Set Dynamics",
-    "spectral-obstructions": "Spectral Obstructions, Sharp Quasianalytic Thresholds, and Discrete Gapped d'Alembertians in Four-Dimensional Causal Set Quantum Field Theory"
+    "curvature-locking": "Boost-Induced Infrared Sensitivity in Causal Set Gravity",
+    "path-integral-obstructions": "Phase Transitions and Action Fluctuations in Causal Set Dynamics",
+    "spectral-obstructions": "Spectral Positivity and Gaps in Causal Set Field Theory"
 }
 ALIASES = {
     "spectra": TITLES["spectral-obstructions"],
@@ -73,10 +73,10 @@ def main():
     names = discover()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list", action="store_true", help="show available studies")
-    parser.add_argument("--version", action="version", version="causal-set-dynamics v1.1.0")
+    parser.add_argument("--version", action="version", version="causal-set-dynamics v1.3.0")
     select = parser.add_mutually_exclusive_group()
     select.add_argument("--study", type=lambda value: TITLES.get(value, value), choices=names, help="run one study, including its figures")
-    select.add_argument("--topic", choices=ALIASES, help=argparse.SUPPRESS)
+    select.add_argument("--topic", choices=ALIASES, help="run a study by its stable topic name")
     parser.add_argument("--full", action="store_true",
                         help="include figures and live certificate recomputation")
     args = parser.parse_args()

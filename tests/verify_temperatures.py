@@ -7,10 +7,10 @@ import sys
 if not __debug__:
     raise RuntimeError("Enable assertions")
 root = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(root / "studies" / "Spectral Obstructions, Sharp Quasianalytic Thresholds, and Discrete Gapped d'Alembertians in Four-Dimensional Causal Set Quantum Field Theory" / "code"))
+sys.path.insert(0, str(root / "studies" / "Spectral Positivity and Gaps in Causal Set Field Theory" / "code"))
 import verify_quantization_interacting_qft_and_kms as spectral
 
-ref = root / "studies/Spectral Obstructions, Sharp Quasianalytic Thresholds, and Discrete Gapped d'Alembertians in Four-Dimensional Causal Set Quantum Field Theory/reference/cert_quantization_interacting_qft_and_kms.json"
+ref = root / "studies/Spectral Positivity and Gaps in Causal Set Field Theory/reference/cert_quantization_interacting_qft_and_kms.json"
 record = json.loads(ref.read_text(encoding="utf-8"))
 pole = record["hermitian_and_symbolic"]
 _, _, q, a0 = spectral.solve_L6_star()
