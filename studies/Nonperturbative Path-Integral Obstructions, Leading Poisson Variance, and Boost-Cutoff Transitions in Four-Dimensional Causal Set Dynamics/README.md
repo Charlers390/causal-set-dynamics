@@ -12,4 +12,4 @@ The bulk multiplier applies to the translation-invariant profile. The full finit
 
 The finite order sums can exhibit cancellations across ranks. Fixed-separation geometric overlap is only one input to the variance calculation. See the [angular check](../../scripts/band_limit.py).
 
-[Software release v1.2.0](https://github.com/Charlers390/causal-set-dynamics/releases/tag/v1.2.0) · [Study manifest](figures.json) · [Collection index](../../README.md) · [MIT license](../../LICENSE)
+[Software archive v1.2.0](https://doi.org/10.5281/zenodo.25855819) · [Study manifest](figures.json) · [Collection index](../../README.md) · [MIT license](../../LICENSE)

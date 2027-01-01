@@ -46,6 +46,6 @@ The per-study guides document additional tests, mathematical assumptions and the
 
 ## Citation and license
 
-S. Yan. Causal-set dynamics: research software and numerical certificates. Software, version 1.2.0. [https://github.com/Charlers390/causal-set-dynamics/releases/tag/v1.2.0](https://github.com/Charlers390/causal-set-dynamics/releases/tag/v1.2.0)
+S. Yan. Causal-set dynamics: research software and numerical certificates. Zenodo, software, version 1.2.0, 2027. [https://doi.org/10.5281/zenodo.25855819](https://doi.org/10.5281/zenodo.25855819)
 
 [Citation metadata](CITATION.cff) | [MIT license](LICENSE)

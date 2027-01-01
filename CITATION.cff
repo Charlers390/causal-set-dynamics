@@ -9,4 +9,4 @@ repository-code: "https://github.com/Charlers390/causal-set-dynamics"
 license: MIT
 title: "Causal-set dynamics: research software and numerical certificates"
 message: "Please cite version 1.2.0 of the software collection."
-url: "https://github.com/Charlers390/causal-set-dynamics/releases/tag/v1.2.0"
+doi: "10.5281/zenodo.25855819"
