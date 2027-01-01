@@ -15,7 +15,8 @@ if __name__ == "__main__":
             "with python -m pip install -r requirements.txt in this environment."
         ) from exc
     folder = Path(__file__).resolve().parent
-    for name in ("root_brackets.py", "tensor_exact.py", "band_limit.py", "check_identities.py"):
+    for name in ("root_brackets.py", "tensor_exact.py", "band_limit.py", "check_identities.py",
+                 "moment_checks.py", "covariance_curvature.py", "layer_polynomials.py", "resonance.py"):
         print("Running", name, flush=True)
         subprocess.run([sys.executable, "-B", str(folder / name)], check=True)
     print("Supplementary checks passed")

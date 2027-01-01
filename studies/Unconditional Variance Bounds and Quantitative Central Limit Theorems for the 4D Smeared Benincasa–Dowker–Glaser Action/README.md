@@ -32,7 +32,7 @@ The corrected certificate uses degree 72 and bounds the exponential remainder wi
 
 ## Citation and license
 
-S. Yan. Causal-set dynamics: research software and numerical certificates. Zenodo, software, version 1.1.0, 2026. [https://doi.org/10.5281/zenodo.25833563](https://doi.org/10.5281/zenodo.25833563)
+S. Yan. Causal-set dynamics: research software and numerical certificates. Software, version 1.2.0. [https://github.com/Charlers390/causal-set-dynamics/releases/tag/v1.2.0](https://github.com/Charlers390/causal-set-dynamics/releases/tag/v1.2.0)
 
 [Citation metadata](../../CITATION.cff) | [MIT license](LICENSE) | [Collection index](../../README.md)
 

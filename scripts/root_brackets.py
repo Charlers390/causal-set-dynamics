@@ -2,7 +2,7 @@
 from flint import arb,ctx
 from fractions import Fraction as Q
 if not __debug__:raise RuntimeError("Assertions required")
-ctx.prec=128
+ctx.prec=160
 # Exact elementary comparisons used in the all-radius proof
 l=Q(314,100); u=Q(22,7)
 x=2*l/7
@@ -33,6 +33,7 @@ def sign_at(n,force,lo,hi):
         if force: val-=rho*c
         total+=(1 if j==N else (4 if j%2 else 2))*val/(1+v**7)
     tail=arb(1)/(7*A**7)+(rho/(6*A**6) if force else 0)
+    assert 8*10**6*(quad_err+tail)/arb.pi() < (arb("0.0063") if force else arb("0.0030"))
     result=8*(step*total/3+arb(0,quad_err+tail))/arb.pi()-1
     print("force" if force else "potential",n,"/10^7",result,flush=True)
     assert lo < 10**7*result < hi and lo*hi > 0

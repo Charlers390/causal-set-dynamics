@@ -317,7 +317,7 @@ def verify_exact_poset_enumeration_and_height_bijections(f1_BDG: list[float]) ->
 
 
 def verify_origin_h3_bpr_and_csg(f1_BDG: list[float], f1_L6s: list[float]) -> dict:
-    """Certify Theorem Y1b-c (n_1=1 superfactorial scaling, star blocks), Y2a-c (BPR, H_N^(m) in 2D, 4-order), and Y3a."""
+    """Check finite resonant sums, embeddings and growth examples."""
     mp.mp.dps = 60
 
     def origin_h3_log_abs(N: int, f1_vec: list[float], eta_rad: mp.mpf) -> float:
@@ -342,17 +342,17 @@ def verify_origin_h3_bpr_and_csg(f1_BDG: list[float], f1_L6s: list[float]) -> di
     logZ_BDG_pi = [origin_h3_log_abs(N, f1_BDG, eta_pi) for N in N_vals]
     logZ_L6s_pi = [origin_h3_log_abs(N, f1_L6s, eta_pi) for N in N_vals]
     log_Nfact = [math.lgamma(N + 1) for N in N_vals]
-    # Exact Basu-Pollack-Roy sum and leading 4 N ln N ceiling
+    # Auxiliary sign-pattern comparison curve.
     bpr_4d_log = [4.0 * N * math.log(3.0 * math.e * (N - 1)) for N in N_vals]
 
-    # At N=500: L=6* reaches ln|Z|/ln(N!) ~= 2.95 (rising monotonically toward d_eff=5 > 4),
-    # BDG reaches ~0.77 (toward d_eff=1), while pure link collapses to ~0.135 (d_eff=0)
+    # Finite-size checks only. See scripts/resonance.py for independent ball arithmetic.
+
     assert logZ_L6s_pi[-1] / log_Nfact[-1] > 2.90
     assert (logZ_L6s_pi[-1] / log_Nfact[-1]) > (logZ_L6s_pi[1] / log_Nfact[1]) > 2.45
     assert logZ_link[-1] / log_Nfact[-1] < 0.15
     assert logZ_BDG_pi[-1] / log_Nfact[-1] > 0.72
-    # Asymptotic overtaking: 5 N ln N - 5 N ln ln N strictly dominates 4 N ln N (d_eff=5 > d=4)
-    assert len(f1_L6s) - 1 == 5 and 5 > 4
+
+
 
     # Verify disjoint star-block exact formula g_BDG(A_block(r, m); pi) == (2m-1)^r for (r,m) = (2,2), (2,3)
     for r_b, m_b in ((2, 2), (2, 3)):
@@ -454,7 +454,7 @@ def make_figure_1(euc_cert: dict, h3_cert: dict) -> None:
         "mathtext.fontset": "cm",
     })
 
-    fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.1))
+    fig, axes = plt.subplots(1, 2, figsize=(11.4, 5.4))
 
     # Panel (a): Bilateral Euclidean free-energy floors phi_floor > 0 vs beta_p
     ax = axes[0]
@@ -471,39 +471,41 @@ def make_figure_1(euc_cert: dict, h3_cert: dict) -> None:
     ax.axhline(euc_cert["quarter_ln2"], color="#888888", lw=0.9, ls=":", label=r"Max bipartite entropy $\frac{1}{4}\ln 2$")
     ax.plot(b_grid, fl_l6s, color="#c0392b", lw=1.9, label=r"Benchmark $L=6^*$ ($\phi_{\mathrm{floor}}=0.1721$)")
     ax.plot(b_grid, fl_bdg, color="#1f4e79", lw=1.9, label=r"4D BDG $L=4$ ($\phi_{\mathrm{floor}}=0.1643$)")
-    ax.plot(b_grid, fl_2l, color="#2e7d32", lw=1.4, ls="--", label=r"Sparse 2-layer bound only")
-    ax.axhline(0.0, color="#333333", lw=1.0, ls="-.", label=r"4D manifold class $O(N^{-1/2}) \to 0$")
+    ax.plot(b_grid, fl_2l, color="#2e7d32", lw=1.4, ls="--", label=r"BDG two-layer bound")
+    ax.axhline(0.0, color="#333333", lw=1.0, ls="-.", label="Candidate class (upper bound)")
     ax.scatter([euc_cert["beta_c_pinch_BDG"], euc_cert["beta_c_pinch_L6s"]],
                [euc_cert["phi_floor_BDG"], euc_cert["phi_floor_L6s"]],
                color=["#1f4e79", "#c0392b"], s=32, zorder=5)
     ax.set_xlim(0.0, 0.12)
-    ax.set_ylim(-0.02, 0.42)
+    ax.set_yscale("symlog", linthresh=0.25)
+    ax.set_ylim(-0.02, 4.2)
+    ax.set_yticks([0,.1,.2,.5,1,2,4], labels=["0","0.1","0.2","0.5","1","2","4"])
     ax.set_xlabel(r"Euclidean coupling $\beta_p$ ($\varepsilon = 1$)")
-    ax.set_ylabel(r"Free-energy density lower bound $N^{-2}\ln Z_{\Omega_N}^{\mathrm{Euc},+}$")
+    ax.set_ylabel(r"Bound on $\liminf\, N^{-2}\log Z$")
     ax.set_title(r"(a) Positive-sign Euclidean bounds via $H_N^{(m)}$")
-    ax.legend(loc="upper left", frameon=True, framealpha=0.92)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), fontsize=8.2, frameon=False)
     ax.grid(True, alpha=0.25)
 
-    # Panel (b): Origin n_1=1 height-3 Lorentzian scaling vs asymptotic limits (d_eff = 5 > 4)
+    # Panel (b): finite sums with one minimal element.
     ax = axes[1]
     Nv = np.array(h3_cert["N_vals"], dtype=float)
     ln_fact = np.array(h3_cert["log_Nfact"], dtype=float)
-    ax.axhline(5.0, color="#c0392b", lw=1.0, ls=":", alpha=0.8, label=r"Asymptotic $L=6^*$ limit ($d_{\mathrm{eff}}=5$)")
-    ax.axhline(4.0, color="#333333", lw=1.2, ls="--", label=r"4D Minkowski BPR asymptote ($d=4$)")
+
+
     ax.plot(Nv, np.array(h3_cert["logZ_L6s_pi"]) / ln_fact, "o-", color="#c0392b", lw=1.9, ms=4.5,
             label=r"Origin $h=3$ ($L=6^*$, $\eta_1=\pi$)")
     ax.plot(Nv, np.array(h3_cert["logZ_BDG_pi"]) / ln_fact, "s-", color="#1f4e79", lw=1.8, ms=4.5,
-            label=r"Origin $h=3$ (4D BDG, $d_{\mathrm{eff}}=1$)")
+            label="Origin h = 3 (4D BDG)")
     ax.plot(Nv, np.array(h3_cert["logZ_link"]) / ln_fact, "^-", color="#2e7d32", lw=1.7, ms=4.5,
-            label=r"Pure link action ($d_{\mathrm{eff}}=0$, suppressed)")
-    ax.set_ylim(0.0, 5.4)
+            label="Pure link action")
+    ax.set_ylim(0, 3.25)
     ax.set_xlabel(r"Cardinality $N$")
     ax.set_ylabel(r"Normalized log-amplitude $\ln |Z| / \ln(N!)$")
     ax.set_title(r"(b) Origin $n_1=1$ height-3 sector ($\eta_1=\pi$)")
-    ax.legend(loc="center right", fontsize=7.6, frameon=True, framealpha=0.92)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), fontsize=8.2, frameon=False)
     ax.grid(True, alpha=0.25)
 
-    fig.tight_layout()
+    fig.subplots_adjust(bottom=0.40, wspace=0.32)
     os.makedirs(FIG_DIR, exist_ok=True)
     fig.savefig(os.path.join(FIG_DIR, "fig1_poset_phase_obstructions.pdf"), bbox_inches="tight")
     plt.close(fig)

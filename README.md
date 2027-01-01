@@ -40,10 +40,12 @@ Outputs go to a new `results/run-*/` directory. Each study writes below `studies
 
 The [shared checks](scripts/) span several studies. They cover [root enclosures](scripts/root_brackets.py), the [tensor profile](scripts/tensor_exact.py), the [angular limit](scripts/band_limit.py) and [finite identities](scripts/check_identities.py). The [independent calculations](scripts/independent.py) have a [text reference](reference/independent.txt). The active interval tests need Arb. Floating-point samples alone cannot certify interval bounds or asymptotic statements.
 
+The proof suite also checks [moment transforms and pressure](scripts/moment_checks.py), [Poisson covariance and curvature identities](scripts/covariance_curvature.py), [labelled layer polynomials](scripts/layer_polynomials.py) and [finite resonant amplitudes](scripts/resonance.py). The last two tests compare exact coefficients through six vertices and check 18 normalized log amplitudes against the archived data using integers and 512-bit ball arithmetic. These finite checks do not determine the asymptotic growth of a sum with cancellations.
+
 The per-study guides document additional tests, mathematical assumptions and the connection between each calculation and the manuscript. The [layout guide](CONTRIBUTING.md) explains how to add a study without renumbering existing directories.
 
 ## Citation and license
 
-S. Yan. Causal-set dynamics: research software and numerical certificates. Zenodo, software, version 1.1.0, 2026. [https://doi.org/10.5281/zenodo.25833563](https://doi.org/10.5281/zenodo.25833563)
+S. Yan. Causal-set dynamics: research software and numerical certificates. Software, version 1.2.0. [https://github.com/Charlers390/causal-set-dynamics/releases/tag/v1.2.0](https://github.com/Charlers390/causal-set-dynamics/releases/tag/v1.2.0)
 
 [Citation metadata](CITATION.cff) | [MIT license](LICENSE)

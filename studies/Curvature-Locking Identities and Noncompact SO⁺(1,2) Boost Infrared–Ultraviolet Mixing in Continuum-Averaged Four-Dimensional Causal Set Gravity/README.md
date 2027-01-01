@@ -12,4 +12,4 @@ Run `python reproduce.py --study "Curvature-Locking Identities and Noncompact SO
 
 The fixed-scale ratio is conditional on the local truncation. The static force calculation uses the specified reduced model. See the shared [root enclosures](../../scripts/root_brackets.py) and [tensor calculations](../../scripts/tensor_exact.py).
 
-[Software archive v1.1.0](https://doi.org/10.5281/zenodo.25833563) · [Study manifest](figures.json) · [Collection index](../../README.md) · [MIT license](../../LICENSE)
+[Software release v1.2.0](https://github.com/Charlers390/causal-set-dynamics/releases/tag/v1.2.0) · [Study manifest](figures.json) · [Collection index](../../README.md) · [MIT license](../../LICENSE)
