@@ -1,0 +1,801 @@
+{
+  "seed": 46042,
+  "refine_seed": 46043,
+  "n": 4096,
+  "grid": [
+    0.125,
+    0.0625,
+    0.03125,
+    0.015625,
+    0.0078125,
+    0.00390625,
+    0.001953125,
+    0.0009765625
+  ],
+  "horizon": 96,
+  "omega_m": 0.143,
+  "codes": [
+    "initial",
+    "boundary",
+    "target",
+    "both",
+    "scheme_error",
+    "horizon"
+  ],
+  "floors": [
+    0.1,
+    0.01,
+    0.001
+  ],
+  "drag_redshift": 1059.94,
+  "runs": [
+    {
+      "tau": 4.0,
+      "alpha": 0.06,
+      "rows": [
+        {
+          "bridge_mean": 0.9546996850303027,
+          "bridge_se": 0.002986786167197188,
+          "counts": [
+            64,
+            41,
+            3991,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            3815,
+            3983,
+            3990
+          ],
+          "discord_vs_fine": 76,
+          "common_reach": 3915,
+          "median_rs": 147.04105467082664,
+          "rs_delta_q50_q90": [
+            0.11256749710744884,
+            0.27834011076449766
+          ]
+        },
+        {
+          "bridge_mean": 0.9540893604863174,
+          "bridge_se": 0.003094725100013821,
+          "counts": [
+            64,
+            63,
+            3969,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            3783,
+            3955,
+            3967
+          ],
+          "discord_vs_fine": 54,
+          "common_reach": 3915,
+          "median_rs": 147.07812644523392,
+          "rs_delta_q50_q90": [
+            0.05676325812100913,
+            0.13791969028096104
+          ]
+        },
+        {
+          "bridge_mean": 0.954112899602294,
+          "bridge_se": 0.003142720458255963,
+          "counts": [
+            64,
+            81,
+            3951,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            3746,
+            3938,
+            3950
+          ],
+          "discord_vs_fine": 36,
+          "common_reach": 3915,
+          "median_rs": 147.03730976241144,
+          "rs_delta_q50_q90": [
+            0.028288092939874332,
+            0.07095359950571378
+          ]
+        },
+        {
+          "bridge_mean": 0.9537321173955633,
+          "bridge_se": 0.00320122649483471,
+          "counts": [
+            64,
+            92,
+            3940,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            3719,
+            3924,
+            3940
+          ],
+          "discord_vs_fine": 25,
+          "common_reach": 3915,
+          "median_rs": 147.04389411869766,
+          "rs_delta_q50_q90": [
+            0.014260181071648503,
+            0.03484494012864161
+          ]
+        },
+        {
+          "bridge_mean": 0.9535651823391567,
+          "bridge_se": 0.0032349273738224967,
+          "counts": [
+            64,
+            103,
+            3929,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            3695,
+            3914,
+            3929
+          ],
+          "discord_vs_fine": 14,
+          "common_reach": 3915,
+          "median_rs": 147.04027365740492,
+          "rs_delta_q50_q90": [
+            0.007016223194312943,
+            0.017570694622520477
+          ]
+        },
+        {
+          "bridge_mean": 0.9533712206402571,
+          "bridge_se": 0.0032520674128431945,
+          "counts": [
+            64,
+            107,
+            3925,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            3681,
+            3907,
+            3924
+          ],
+          "discord_vs_fine": 10,
+          "common_reach": 3915,
+          "median_rs": 147.01497474475008,
+          "rs_delta_q50_q90": [
+            0.0033818607617206453,
+            0.00852279251261905
+          ]
+        },
+        {
+          "bridge_mean": 0.9531945169282442,
+          "bridge_se": 0.00326975758712358,
+          "counts": [
+            64,
+            113,
+            3919,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            3670,
+            3901,
+            3918
+          ],
+          "discord_vs_fine": 4,
+          "common_reach": 3915,
+          "median_rs": 147.02316770587356,
+          "rs_delta_q50_q90": [
+            0.0015375817667688807,
+            0.0038138470803801283
+          ]
+        },
+        {
+          "bridge_mean": 0.9532752913361497,
+          "bridge_se": 0.003274822771351668,
+          "counts": [
+            64,
+            117,
+            3915,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            3663,
+            3897,
+            3914
+          ],
+          "discord_vs_fine": 0,
+          "common_reach": 3915,
+          "median_rs": 147.0300583903859,
+          "rs_delta_q50_q90": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "tau": 4.0,
+      "alpha": 0.1,
+      "rows": [
+        {
+          "bridge_mean": 0.19084315059635182,
+          "bridge_se": 0.005282270313953212,
+          "counts": [
+            415,
+            2102,
+            1579,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            721,
+            1501,
+            1572
+          ],
+          "discord_vs_fine": 736,
+          "common_reach": 843,
+          "median_rs": 147.6422544730293,
+          "rs_delta_q50_q90": [
+            0.17964124894425026,
+            0.4811636744888405
+          ]
+        },
+        {
+          "bridge_mean": 0.1899359081337303,
+          "bridge_se": 0.005516427742604918,
+          "counts": [
+            415,
+            2326,
+            1355,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            522,
+            1259,
+            1349
+          ],
+          "discord_vs_fine": 512,
+          "common_reach": 843,
+          "median_rs": 147.18825862308663,
+          "rs_delta_q50_q90": [
+            0.0914269931969045,
+            0.2310551550468972
+          ]
+        },
+        {
+          "bridge_mean": 0.19049450440084065,
+          "bridge_se": 0.0057167349234788405,
+          "counts": [
+            415,
+            2503,
+            1178,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            431,
+            1070,
+            1165
+          ],
+          "discord_vs_fine": 335,
+          "common_reach": 843,
+          "median_rs": 146.8054487220291,
+          "rs_delta_q50_q90": [
+            0.04738864990734726,
+            0.11833555879890696
+          ]
+        },
+        {
+          "bridge_mean": 0.19253557138434652,
+          "bridge_se": 0.005879420581292267,
+          "counts": [
+            415,
+            2630,
+            1051,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            361,
+            957,
+            1041
+          ],
+          "discord_vs_fine": 208,
+          "common_reach": 843,
+          "median_rs": 146.66906615937813,
+          "rs_delta_q50_q90": [
+            0.024220221076518555,
+            0.058018575465149526
+          ]
+        },
+        {
+          "bridge_mean": 0.1918116742293619,
+          "bridge_se": 0.0059510773680922545,
+          "counts": [
+            415,
+            2720,
+            961,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            319,
+            882,
+            947
+          ],
+          "discord_vs_fine": 118,
+          "common_reach": 843,
+          "median_rs": 146.6779219323255,
+          "rs_delta_q50_q90": [
+            0.01130580159772876,
+            0.029374360902477293
+          ]
+        },
+        {
+          "bridge_mean": 0.19155728391328958,
+          "bridge_se": 0.006011007983942471,
+          "counts": [
+            415,
+            2769,
+            912,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            291,
+            833,
+            902
+          ],
+          "discord_vs_fine": 69,
+          "common_reach": 843,
+          "median_rs": 146.68043345116303,
+          "rs_delta_q50_q90": [
+            0.005455638163084586,
+            0.014534627112345792
+          ]
+        },
+        {
+          "bridge_mean": 0.19185642599671276,
+          "bridge_se": 0.006051999704609535,
+          "counts": [
+            415,
+            2816,
+            865,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            270,
+            799,
+            858
+          ],
+          "discord_vs_fine": 22,
+          "common_reach": 843,
+          "median_rs": 146.79711821293242,
+          "rs_delta_q50_q90": [
+            0.0025622321650189406,
+            0.006624084122373122
+          ]
+        },
+        {
+          "bridge_mean": 0.19163824592934392,
+          "bridge_se": 0.00607527975890511,
+          "counts": [
+            415,
+            2838,
+            843,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            261,
+            772,
+            837
+          ],
+          "discord_vs_fine": 0,
+          "common_reach": 843,
+          "median_rs": 146.73837468211477,
+          "rs_delta_q50_q90": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "tau": 1.0,
+      "alpha": 0.06,
+      "rows": [
+        {
+          "bridge_mean": 0.49377866267847736,
+          "bridge_se": 0.006421716334509794,
+          "counts": [
+            64,
+            844,
+            3188,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            2172,
+            3126,
+            3179
+          ],
+          "discord_vs_fine": 1062,
+          "common_reach": 2126,
+          "median_rs": 148.05328890267498,
+          "rs_delta_q50_q90": [
+            0.22734536655895,
+            0.5704610830469363
+          ]
+        },
+        {
+          "bridge_mean": 0.49394700333109165,
+          "bridge_se": 0.0068659869975794645,
+          "counts": [
+            64,
+            1143,
+            2889,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            1767,
+            2791,
+            2883
+          ],
+          "discord_vs_fine": 763,
+          "common_reach": 2126,
+          "median_rs": 148.02314902279102,
+          "rs_delta_q50_q90": [
+            0.11628524215389291,
+            0.27477460307162005
+          ]
+        },
+        {
+          "bridge_mean": 0.4943151545195519,
+          "bridge_se": 0.00716378942441144,
+          "counts": [
+            64,
+            1390,
+            2642,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            1496,
+            2537,
+            2633
+          ],
+          "discord_vs_fine": 516,
+          "common_reach": 2126,
+          "median_rs": 148.0106968931379,
+          "rs_delta_q50_q90": [
+            0.05813169046112421,
+            0.1409704116258581
+          ]
+        },
+        {
+          "bridge_mean": 0.49178220159891656,
+          "bridge_se": 0.007368800594301983,
+          "counts": [
+            64,
+            1563,
+            2469,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            1294,
+            2347,
+            2459
+          ],
+          "discord_vs_fine": 343,
+          "common_reach": 2126,
+          "median_rs": 147.95723511901608,
+          "rs_delta_q50_q90": [
+            0.028804234967935827,
+            0.06901092071873904
+          ]
+        },
+        {
+          "bridge_mean": 0.4927947392533724,
+          "bridge_se": 0.00748777380790521,
+          "counts": [
+            64,
+            1686,
+            2346,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            1136,
+            2232,
+            2334
+          ],
+          "discord_vs_fine": 220,
+          "common_reach": 2126,
+          "median_rs": 147.9042554686928,
+          "rs_delta_q50_q90": [
+            0.013871061590876366,
+            0.034733346287893596
+          ]
+        },
+        {
+          "bridge_mean": 0.4927154109149696,
+          "bridge_se": 0.0075819961296812585,
+          "counts": [
+            64,
+            1783,
+            2249,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            1035,
+            2146,
+            2240
+          ],
+          "discord_vs_fine": 123,
+          "common_reach": 2126,
+          "median_rs": 147.71255755081143,
+          "rs_delta_q50_q90": [
+            0.006804827918315937,
+            0.017124224931507115
+          ]
+        },
+        {
+          "bridge_mean": 0.49059502216675877,
+          "bridge_se": 0.007643442239432065,
+          "counts": [
+            64,
+            1841,
+            2191,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            982,
+            2066,
+            2178
+          ],
+          "discord_vs_fine": 65,
+          "common_reach": 2126,
+          "median_rs": 147.6755367110219,
+          "rs_delta_q50_q90": [
+            0.0031322159974251917,
+            0.00775357686407574
+          ]
+        },
+        {
+          "bridge_mean": 0.488969934610056,
+          "bridge_se": 0.007698100817589354,
+          "counts": [
+            64,
+            1906,
+            2126,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            926,
+            2003,
+            2114
+          ],
+          "discord_vs_fine": 0,
+          "common_reach": 2126,
+          "median_rs": 147.6674137359556,
+          "rs_delta_q50_q90": [
+            0.0,
+            0.0
+          ]
+        }
+      ]
+    },
+    {
+      "tau": 1.0,
+      "alpha": 0.1,
+      "rows": [
+        {
+          "bridge_mean": 1.4894968326562464e-06,
+          "bridge_se": 1.0654970226168907e-06,
+          "counts": [
+            415,
+            3666,
+            15,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            0,
+            12,
+            15
+          ],
+          "discord_vs_fine": 15,
+          "common_reach": 0,
+          "median_rs": 148.44716396621757,
+          "rs_delta_q50_q90": null
+        },
+        {
+          "bridge_mean": 2.447403300394014e-06,
+          "bridge_se": 2.4473910416437e-06,
+          "counts": [
+            415,
+            3679,
+            2,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            0,
+            1,
+            2
+          ],
+          "discord_vs_fine": 2,
+          "common_reach": 0,
+          "median_rs": 170.17202509027612,
+          "rs_delta_q50_q90": null
+        },
+        {
+          "bridge_mean": 2.2883458776649042e-07,
+          "bridge_se": 2.2883453918791314e-07,
+          "counts": [
+            415,
+            3679,
+            2,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            0,
+            1,
+            2
+          ],
+          "discord_vs_fine": 2,
+          "common_reach": 0,
+          "median_rs": 170.41452527370345,
+          "rs_delta_q50_q90": null
+        },
+        {
+          "bridge_mean": 0.0,
+          "bridge_se": 0.0,
+          "counts": [
+            415,
+            3681,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            0,
+            0,
+            0
+          ],
+          "discord_vs_fine": 0,
+          "common_reach": 0,
+          "median_rs": null,
+          "rs_delta_q50_q90": null
+        },
+        {
+          "bridge_mean": 0.0,
+          "bridge_se": 0.0,
+          "counts": [
+            415,
+            3681,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            0,
+            0,
+            0
+          ],
+          "discord_vs_fine": 0,
+          "common_reach": 0,
+          "median_rs": null,
+          "rs_delta_q50_q90": null
+        },
+        {
+          "bridge_mean": 0.0,
+          "bridge_se": 0.0,
+          "counts": [
+            415,
+            3681,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            0,
+            0,
+            0
+          ],
+          "discord_vs_fine": 0,
+          "common_reach": 0,
+          "median_rs": null,
+          "rs_delta_q50_q90": null
+        },
+        {
+          "bridge_mean": 0.0,
+          "bridge_se": 0.0,
+          "counts": [
+            415,
+            3681,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            0,
+            0,
+            0
+          ],
+          "discord_vs_fine": 0,
+          "common_reach": 0,
+          "median_rs": null,
+          "rs_delta_q50_q90": null
+        },
+        {
+          "bridge_mean": 0.0,
+          "bridge_se": 0.0,
+          "counts": [
+            415,
+            3681,
+            0,
+            0,
+            0,
+            0
+          ],
+          "reach_above_floor": [
+            0,
+            0,
+            0
+          ],
+          "discord_vs_fine": 0,
+          "common_reach": 0,
+          "median_rs": null,
+          "rs_delta_q50_q90": null
+        }
+      ]
+    }
+  ]
+}

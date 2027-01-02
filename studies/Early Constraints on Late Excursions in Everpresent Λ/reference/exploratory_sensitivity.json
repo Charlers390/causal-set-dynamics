@@ -1,0 +1,232 @@
+{
+  "metadata": {
+    "version": "sensitivity-v2",
+    "seed": 20261244,
+    "K": 400,
+    "prehistory_panels": 32,
+    "interpretation": "99cl fields are legacy names for fixed score cuts, not confidence statements. Full score adds a second-order endpoint proxy. Bare input uses H_ref units.",
+    "elapsed_seconds": 16.0,
+    "scope": "Prior, infinite-memory, non-Gaussian innovation, and bare-constant control robustness audit for zero-mean unimodular Everpresent Lambda",
+    "chi2_99cl_pure_threshold": 25.78,
+    "chi2_99cl_full_threshold": 27.5
+  },
+  "deterministic_infinite_memory_limit": {
+    "grid_points": 9821,
+    "c_Lambda_range": [
+      -0.2,
+      0.12
+    ],
+    "omega_m_range": [
+      0.115,
+      0.175
+    ],
+    "analytic_rad_singularity_c_crit": 0.1223109358,
+    "best_chi2_pure": 2255.2646,
+    "best_pure_c_Lambda": 0.032,
+    "best_pure_omega_m": 0.145,
+    "best_pure_H0_eff": 41.904,
+    "best_pure_max_ede": 0.21914,
+    "best_chi2_full": 4026.8665,
+    "best_full_c_Lambda": 0.032,
+    "best_full_omega_m": 0.145,
+    "best_full_H0_eff": 41.904,
+    "n_viable_99cl_pure": 0,
+    "n_viable_99cl_full": 0
+  },
+  "wide_prior_sweep": [
+    {
+      "prior": "wide_omega_m_[0.115,0.175]",
+      "tau_c": 2.0,
+      "alpha_tilde": 0.06,
+      "M": 10000,
+      "survival_frac": 0.9531,
+      "scored_frac": 0.9326,
+      "viable_99cl_pure": 0,
+      "viable_99cl_full": 0,
+      "cp95_upper_pure": 0.000299528359776612,
+      "cp95_upper_full": 0.000299528359776612,
+      "best_chi2_pure": 132.765,
+      "best_chi2_full": 138.174
+    },
+    {
+      "prior": "wide_omega_m_[0.115,0.175]",
+      "tau_c": 2.0,
+      "alpha_tilde": 0.08,
+      "M": 10000,
+      "survival_frac": 0.6313,
+      "scored_frac": 0.6003,
+      "viable_99cl_pure": 0,
+      "viable_99cl_full": 0,
+      "cp95_upper_pure": 0.000299528359776612,
+      "cp95_upper_full": 0.000299528359776612,
+      "best_chi2_pure": 214.933,
+      "best_chi2_full": 603.76
+    },
+    {
+      "prior": "wide_omega_m_[0.115,0.175]",
+      "tau_c": 2.0,
+      "alpha_tilde": 0.12,
+      "M": 10000,
+      "survival_frac": 0.0324,
+      "scored_frac": 0.0301,
+      "viable_99cl_pure": 0,
+      "viable_99cl_full": 0,
+      "cp95_upper_pure": 0.000299528359776612,
+      "cp95_upper_full": 0.000299528359776612,
+      "best_chi2_pure": 695.73,
+      "best_chi2_full": 1800.602
+    },
+    {
+      "prior": "wide_omega_m_[0.115,0.175]",
+      "tau_c": 16.0,
+      "alpha_tilde": 0.06,
+      "M": 10000,
+      "survival_frac": 0.9866,
+      "scored_frac": 0.9843,
+      "viable_99cl_pure": 0,
+      "viable_99cl_full": 0,
+      "cp95_upper_pure": 0.000299528359776612,
+      "cp95_upper_full": 0.000299528359776612,
+      "best_chi2_pure": 302.887,
+      "best_chi2_full": 466.61
+    },
+    {
+      "prior": "wide_omega_m_[0.115,0.175]",
+      "tau_c": 16.0,
+      "alpha_tilde": 0.08,
+      "M": 10000,
+      "survival_frac": 0.9503,
+      "scored_frac": 0.9325,
+      "viable_99cl_pure": 0,
+      "viable_99cl_full": 0,
+      "cp95_upper_pure": 0.000299528359776612,
+      "cp95_upper_full": 0.000299528359776612,
+      "best_chi2_pure": 102.119,
+      "best_chi2_full": 195.916
+    },
+    {
+      "prior": "wide_omega_m_[0.115,0.175]",
+      "tau_c": 16.0,
+      "alpha_tilde": 0.12,
+      "M": 10000,
+      "survival_frac": 0.7991,
+      "scored_frac": 0.7226,
+      "viable_99cl_pure": 0,
+      "viable_99cl_full": 0,
+      "cp95_upper_pure": 0.000299528359776612,
+      "cp95_upper_full": 0.000299528359776612,
+      "best_chi2_pure": 131.965,
+      "best_chi2_full": 605.351
+    }
+  ],
+  "nongaussian_innovation_sweep": [
+    {
+      "innovation_dist": "laplace",
+      "tau_c": 2.0,
+      "alpha_tilde": 0.06,
+      "M": 10000,
+      "survival_frac": 0.8564,
+      "scored_frac": 0.8423,
+      "viable_99cl_pure": 0,
+      "viable_99cl_full": 0,
+      "best_chi2_pure": 178.079,
+      "best_chi2_full": 673.251
+    },
+    {
+      "innovation_dist": "laplace",
+      "tau_c": 2.0,
+      "alpha_tilde": 0.08,
+      "M": 10000,
+      "survival_frac": 0.4724,
+      "scored_frac": 0.4529,
+      "viable_99cl_pure": 0,
+      "viable_99cl_full": 0,
+      "best_chi2_pure": 72.6,
+      "best_chi2_full": 412.285
+    },
+    {
+      "innovation_dist": "laplace",
+      "tau_c": 4.0,
+      "alpha_tilde": 0.06,
+      "M": 10000,
+      "survival_frac": 0.9568,
+      "scored_frac": 0.9425,
+      "viable_99cl_pure": 0,
+      "viable_99cl_full": 0,
+      "best_chi2_pure": 129.857,
+      "best_chi2_full": 452.566
+    },
+    {
+      "innovation_dist": "laplace",
+      "tau_c": 4.0,
+      "alpha_tilde": 0.08,
+      "M": 10000,
+      "survival_frac": 0.7818,
+      "scored_frac": 0.7488,
+      "viable_99cl_pure": 0,
+      "viable_99cl_full": 0,
+      "best_chi2_pure": 60.205,
+      "best_chi2_full": 164.36
+    },
+    {
+      "innovation_dist": "student_t5",
+      "tau_c": 2.0,
+      "alpha_tilde": 0.06,
+      "M": 10000,
+      "survival_frac": 0.8472,
+      "scored_frac": 0.8314,
+      "viable_99cl_pure": 0,
+      "viable_99cl_full": 0,
+      "best_chi2_pure": 56.409,
+      "best_chi2_full": 254.883
+    },
+    {
+      "innovation_dist": "student_t5",
+      "tau_c": 2.0,
+      "alpha_tilde": 0.08,
+      "M": 10000,
+      "survival_frac": 0.504,
+      "scored_frac": 0.4841,
+      "viable_99cl_pure": 0,
+      "viable_99cl_full": 0,
+      "best_chi2_pure": 128.945,
+      "best_chi2_full": 193.151
+    },
+    {
+      "innovation_dist": "student_t5",
+      "tau_c": 4.0,
+      "alpha_tilde": 0.06,
+      "M": 10000,
+      "survival_frac": 0.9494,
+      "scored_frac": 0.9359,
+      "viable_99cl_pure": 0,
+      "viable_99cl_full": 0,
+      "best_chi2_pure": 131.263,
+      "best_chi2_full": 159.349
+    },
+    {
+      "innovation_dist": "student_t5",
+      "tau_c": 4.0,
+      "alpha_tilde": 0.08,
+      "M": 10000,
+      "survival_frac": 0.7851,
+      "scored_frac": 0.7578,
+      "viable_99cl_pure": 0,
+      "viable_99cl_full": 0,
+      "best_chi2_pure": 89.425,
+      "best_chi2_full": 440.677
+    }
+  ],
+  "nonzero_bare_constant_control": {
+    "bare_Omega_Lambda": 0.695,
+    "alpha_tilde": 0.002,
+    "tau_c": 4.0,
+    "M": 2000,
+    "survival_frac": 1.0,
+    "scored_frac": 1.0,
+    "viable_99cl_pure": 191,
+    "viable_99cl_full": 150,
+    "best_chi2_pure": 14.8749,
+    "best_chi2_full": 14.8825
+  }
+}

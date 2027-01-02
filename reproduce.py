@@ -17,6 +17,7 @@ TITLES = {
     "spectral-obstructions": "Spectral Positivity and Gaps in Causal Set Field Theory"
 }
 ALIASES = {
+    "everpresent-lambda": "Early Constraints on Late Excursions in Everpresent Λ",
     "spectra": TITLES["spectral-obstructions"],
     "gravity": TITLES["curvature-locking"],
     "dynamics": TITLES["path-integral-obstructions"],
@@ -73,7 +74,7 @@ def main():
     names = discover()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list", action="store_true", help="show available studies")
-    parser.add_argument("--version", action="version", version="causal-set-dynamics v1.3.0")
+    parser.add_argument("--version", action="version", version="causal-set-dynamics v1.4.0")
     select = parser.add_mutually_exclusive_group()
     select.add_argument("--study", type=lambda value: TITLES.get(value, value), choices=names, help="run one study, including its figures")
     select.add_argument("--topic", choices=ALIASES, help="run a study by its stable topic name")
